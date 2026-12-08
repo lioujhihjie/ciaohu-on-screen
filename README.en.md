@@ -50,7 +50,7 @@ Your cut-outs are stored in `~/Library/Application Support/CiaohuOnScreen/pets/`
 
 ## Feedback
 
-Found a bug or have an idea? Open an [issue](https://github.com/lioujhihjie/ciaohu-on-screen/issues).
+Found a bug or have an idea? Use the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSfJsf6RSDavvs0tBKjepxNnF31kK4PTbLbosXJEZFDxQ1hoXA/viewform) (no sign-in needed), or open an [issue](https://github.com/lioujhihjie/ciaohu-on-screen/issues).
 
 ## Support
 

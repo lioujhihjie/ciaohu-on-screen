@@ -50,7 +50,7 @@
 
 ## 不具合・ご要望
 
-[Issues](https://github.com/lioujhihjie/ciaohu-on-screen/issues) へどうぞ。
+[フィードバックフォーム](https://docs.google.com/forms/d/e/1FAIpQLSfJsf6RSDavvs0tBKjepxNnF31kK4PTbLbosXJEZFDxQ1hoXA/viewform)（ログイン不要）か、GitHub の [Issues](https://github.com/lioujhihjie/ciaohu-on-screen/issues) へどうぞ。
 
 ## 応援
 

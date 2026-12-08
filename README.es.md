@@ -50,7 +50,7 @@ Los recortes se guardan en `~/Library/Application Support/CiaohuOnScreen/pets/`.
 
 ## Problemas y sugerencias
 
-¿Has encontrado un error o tienes una idea? Abre un [issue](https://github.com/lioujhihjie/ciaohu-on-screen/issues).
+¿Has encontrado un error o tienes una idea? Usa el [formulario](https://docs.google.com/forms/d/e/1FAIpQLSfJsf6RSDavvs0tBKjepxNnF31kK4PTbLbosXJEZFDxQ1hoXA/viewform) (sin iniciar sesión) o abre un [issue](https://github.com/lioujhihjie/ciaohu-on-screen/issues).
 
 ## Apoyo
 

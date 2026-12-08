@@ -51,7 +51,7 @@
 
 ## 問題回報
 
-遇到問題或有建議，歡迎到 [Issues](https://github.com/lioujhihjie/ciaohu-on-screen/issues) 留言。
+遇到問題或有建議，歡迎填寫[問題回報表單](https://docs.google.com/forms/d/e/1FAIpQLSfJsf6RSDavvs0tBKjepxNnF31kK4PTbLbosXJEZFDxQ1hoXA/viewform)，不用登入。熟悉 GitHub 的話，也可以到 [Issues](https://github.com/lioujhihjie/ciaohu-on-screen/issues) 留言。
 
 ## 支持這個專案
 

@@ -50,7 +50,7 @@
 
 ## 문제 신고
 
-버그나 제안은 [Issues](https://github.com/lioujhihjie/ciaohu-on-screen/issues)에 남겨 주세요.
+버그나 제안은 [제보 양식](https://docs.google.com/forms/d/e/1FAIpQLSfJsf6RSDavvs0tBKjepxNnF31kK4PTbLbosXJEZFDxQ1hoXA/viewform)에 남겨 주세요(로그인 불필요). GitHub [Issues](https://github.com/lioujhihjie/ciaohu-on-screen/issues)도 괜찮아요.
 
 ## 후원
 

@@ -330,6 +330,8 @@
   .paws svg:nth-child(even) { transform: translateY(7px) rotate(90deg); }
 
   /* motion (only when allowed) */
+  footer small.gh { display: block; margin-top: 6px; }
+  footer small.gh a { color: inherit; opacity: .8; }
   .story { text-align: center; }
   .story .dates { display: inline-block; margin: 0 0 6px; padding: 4px 12px; border-radius: 999px; background: #FDEBD8; color: var(--accent-dark); font-weight: 700; font-size: 14px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
   .story-text { max-width: 560px; margin: 0 auto; color: var(--ink-soft); line-height: 1.9; }
@@ -577,9 +579,10 @@
     <div class="links">
       <a class="btn btn-primary download" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg><span data-i18n="downloadFree">免費下載</span></a>
       <a class="btn btn-ghost" href="https://ko-fi.com/slimehollow" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-coffee"/></svg><span data-i18n="support">贊助我</span></a>
-      <a class="btn btn-ghost" href="https://github.com/lioujhihjie/ciaohu-on-screen/issues"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="feedback">問題回報</span></a>
+      <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfJsf6RSDavvs0tBKjepxNnF31kK4PTbLbosXJEZFDxQ1hoXA/viewform" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="feedback">問題回報</span></a>
     </div>
     <small data-i18n="footNote">免費使用 · 程式碼不公開</small>
+    <small class="gh"><a href="https://github.com/lioujhihjie/ciaohu-on-screen/issues" target="_blank" rel="noopener" data-i18n="ghIssues">熟悉 GitHub 的話，也可以到 Issues 回報</a></small>
   </div>
 </footer>
 
@@ -659,6 +662,7 @@ const T = {
     buddyInstall: "第一次記得按「強制打開」",
     buddyFaq: "有問題都在這裡",
     buddyBye: "謝謝你來看我 💛",
+    ghIssues: "熟悉 GitHub 的話，也可以到 Issues 回報",
     storyTitle: "巧虎的故事",
     storyCap1: "小時候",
     storyCap2: "一起出門",
@@ -733,6 +737,7 @@ const T = {
     buddyInstall: "First time? Click “Open Anyway”",
     buddyFaq: "Questions? Answers are here",
     buddyBye: "Thanks for visiting me 💛",
+    ghIssues: "Prefer GitHub? Open an issue there",
     storyTitle: "Ciaohu's story",
     storyCap1: "As a kitten",
     storyCap2: "Out and about together",
@@ -807,6 +812,7 @@ const T = {
     buddyInstall: "初回は「このまま開く」をね",
     buddyFaq: "質問はここにあるよ",
     buddyBye: "会いに来てくれてありがとう 💛",
+    ghIssues: "GitHub の Issues からも報告できます",
     storyTitle: "巧虎のおはなし",
     storyCap1: "子猫のころ",
     storyCap2: "いっしょにおでかけ",
@@ -881,6 +887,7 @@ const T = {
     buddyInstall: "처음엔 “확인 없이 열기”를 눌러요",
     buddyFaq: "궁금한 건 여기 있어요",
     buddyBye: "보러 와 줘서 고마워요 💛",
+    ghIssues: "GitHub Issues로도 제보할 수 있어요",
     storyTitle: "차오후 이야기",
     storyCap1: "아기 때",
     storyCap2: "함께 외출",
@@ -955,6 +962,7 @@ const T = {
     buddyInstall: "La primera vez, pulsa “Abrir igualmente”",
     buddyFaq: "Las dudas, aquí",
     buddyBye: "Gracias por venir a verme 💛",
+    ghIssues: "¿Prefieres GitHub? Abre un issue allí",
     storyTitle: "La historia de Ciaohu",
     storyCap1: "De cachorro",
     storyCap2: "De paseo juntos",
