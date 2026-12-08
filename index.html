@@ -330,8 +330,22 @@
   .paws svg:nth-child(even) { transform: translateY(7px) rotate(90deg); }
 
   /* motion (only when allowed) */
+  .story { text-align: center; }
+  .story .dates { display: inline-block; margin: 0 0 6px; padding: 4px 12px; border-radius: 999px; background: #FDEBD8; color: var(--accent-dark); font-weight: 700; font-size: 14px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+  .story-text { max-width: 560px; margin: 0 auto; color: var(--ink-soft); line-height: 1.9; }
+  .story-text p { margin: 0 0 12px; }
+  .polaroids { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: 880px; margin: 34px auto 30px; padding: 0 6px; list-style: none; align-items: start; }
+  .polaroid { margin: 0; padding: 10px 10px 12px; background: #fff; border-radius: 6px; box-shadow: 0 10px 28px rgba(80, 45, 15, .14), 0 1px 3px rgba(80, 45, 15, .1); rotate: var(--r, 0deg); transition: rotate .3s, transform .3s, box-shadow .3s; }
+  .polaroid:nth-child(1) { --r: -4deg; } .polaroid:nth-child(2) { --r: 2.5deg; margin-top: 18px; } .polaroid:nth-child(3) { --r: -1.5deg; } .polaroid:nth-child(4) { --r: 3.5deg; margin-top: 14px; }
+  .polaroid:hover { rotate: 0deg; transform: translateY(-6px) scale(1.03); box-shadow: 0 18px 40px rgba(80, 45, 15, .2); z-index: 1; }
+  .polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; background: var(--line); }
+  .polaroid.sq img { aspect-ratio: 1; }
+  .polaroid figcaption { margin-top: 9px; font-size: 13.5px; color: var(--ink-soft); }
+  .story .sign { margin-top: 4px; font-weight: 700; color: var(--ink); }
+  @media (max-width: 720px) { .polaroids { grid-template-columns: repeat(2, 1fr); gap: 16px 14px; } .polaroid:nth-child(n) { margin-top: 0; } }
   html.motion .reveal { opacity: 0; translate: 0 18px; transition: opacity .7s ease, translate .7s cubic-bezier(.2,.7,.2,1), transform .25s, box-shadow .25s; }
   html.motion .reveal.in { opacity: 1; translate: none; }
+  html.motion .polaroid.reveal { transition: opacity .7s ease, translate .7s cubic-bezier(.2,.7,.2,1), rotate .3s, transform .3s, box-shadow .3s; }
   html.motion .paws svg { opacity: 0; animation: pawstep 5.6s infinite; animation-delay: calc(var(--i) * .35s); animation-play-state: paused; }
   html.motion .paws.in svg { animation-play-state: running; }
   @keyframes pawstep { 0% { opacity: 0; } 6% { opacity: 1; } 45% { opacity: 1; } 60%, 100% { opacity: 0; } }
@@ -537,6 +551,22 @@
       <details><summary data-i18n="q6">要怎麼移除？</summary><p data-i18n="a6">從選單列的貓咪圖示選「結束」，再把 app 從「應用程式」丟到垃圾桶。想連素材一起刪掉，再刪除 ~/Library/Application Support/CiaohuOnScreen 資料夾。</p></details>
     </div>
   </section>
+
+  <section id="story" class="story">
+    <h2 data-i18n="storyTitle">巧虎的故事</h2>
+    <p class="dates">2013.04.30 – 2026.11.09</p>
+    <ul class="polaroids">
+      <li class="polaroid sq"><img src="site/story-kitten.webp" width="560" height="560" loading="lazy" alt=""><figcaption data-i18n="storyCap1">小時候</figcaption></li>
+      <li class="polaroid"><img src="site/story-car.webp" width="560" height="700" loading="lazy" alt=""><figcaption data-i18n="storyCap2">一起出門</figcaption></li>
+      <li class="polaroid sq"><img src="site/story-bag.webp" width="560" height="560" loading="lazy" alt=""><figcaption data-i18n="storyCap3">背包是牠的小房間</figcaption></li>
+      <li class="polaroid"><img src="site/story-sun.webp" width="560" height="700" loading="lazy" alt=""><figcaption data-i18n="storyCap4">最愛曬太陽的午後</figcaption></li>
+    </ul>
+    <div class="story-text">
+      <p data-i18n="story1">巧虎是一隻橘色虎斑貓，陪我們走過了 13 年。2026 年 11 月 9 日的午後，牠在家人的懷裡安安靜靜地回到了喵星。</p>
+      <p data-i18n="story2">我們好捨不得，所以做了這個小工具，讓牠還能每天待在桌面上，陪我們工作、陪我們發呆。如果你也有想念的毛孩，希望牠也能這樣陪著你。</p>
+      <p class="sign" data-i18n="story3">謝謝你，巧虎。和你生活的這 13 年，真的好美好。</p>
+    </div>
+  </section>
 </main>
 
   <div class="paws" aria-hidden="true"><svg style="--i:0"><use href="#paw"/></svg><svg style="--i:1"><use href="#paw"/></svg><svg style="--i:2"><use href="#paw"/></svg><svg style="--i:3"><use href="#paw"/></svg><svg style="--i:4"><use href="#paw"/></svg><svg style="--i:5"><use href="#paw"/></svg><svg style="--i:6"><use href="#paw"/></svg><svg style="--i:7"><use href="#paw"/></svg></div>
@@ -628,7 +658,16 @@ const T = {
     buddyFeatures: "我還會整點報時喔",
     buddyInstall: "第一次記得按「強制打開」",
     buddyFaq: "有問題都在這裡",
-    buddyBye: "謝謝你來看我 💛"
+    buddyBye: "謝謝你來看我 💛",
+    storyTitle: "巧虎的故事",
+    storyCap1: "小時候",
+    storyCap2: "一起出門",
+    storyCap3: "背包是牠的小房間",
+    storyCap4: "最愛曬太陽的午後",
+    story1: "巧虎是一隻橘色虎斑貓，陪我們走過了 13 年。2026 年 11 月 9 日的午後，牠在家人的懷裡安安靜靜地回到了喵星。",
+    story2: "我們好捨不得，所以做了這個小工具，讓牠還能每天待在桌面上，陪我們工作、陪我們發呆。如果你也有想念的毛孩，希望牠也能這樣陪著你。",
+    story3: "謝謝你，巧虎。和你生活的這 13 年，真的好美好。",
+    buddyStory: "這就是我 🧡"
   },
   en: {
     title: "Ciaohu on Screen — Keep your pet on your Mac desktop",
@@ -693,7 +732,16 @@ const T = {
     buddyFeatures: "I can tell the time on the hour, too",
     buddyInstall: "First time? Click “Open Anyway”",
     buddyFaq: "Questions? Answers are here",
-    buddyBye: "Thanks for visiting me 💛"
+    buddyBye: "Thanks for visiting me 💛",
+    storyTitle: "Ciaohu's story",
+    storyCap1: "As a kitten",
+    storyCap2: "Out and about together",
+    storyCap3: "The backpack was his little room",
+    storyCap4: "Sunny afternoons, his favorite",
+    story1: "Ciaohu was an orange tabby who shared 13 years with us. On the afternoon of November 9, 2026, he passed away peacefully in the arms of his family.",
+    story2: "We missed him so much that we made this little app, so he can still sit on our desktop every day, keeping us company while we work and daydream. If you miss a furry friend too, we hope they can stay with you the same way.",
+    story3: "Thank you, Ciaohu. These 13 years with you were truly wonderful.",
+    buddyStory: "That's me 🧡"
   },
   ja: {
     title: "Ciaohu on Screen — ペットを Mac のデスクトップに",
@@ -758,7 +806,16 @@ const T = {
     buddyFeatures: "時報もできるよ",
     buddyInstall: "初回は「このまま開く」をね",
     buddyFaq: "質問はここにあるよ",
-    buddyBye: "会いに来てくれてありがとう 💛"
+    buddyBye: "会いに来てくれてありがとう 💛",
+    storyTitle: "巧虎のおはなし",
+    storyCap1: "子猫のころ",
+    storyCap2: "いっしょにおでかけ",
+    storyCap3: "リュックは小さなお部屋",
+    storyCap4: "大好きな日なたぼっこ",
+    story1: "巧虎は茶トラの猫で、13年間わたしたちと一緒に暮らしました。2026年11月9日の午後、家族の腕の中で静かに虹の橋へ旅立ちました。",
+    story2: "さみしくてたまらなくて、この小さなアプリを作りました。これからも毎日デスクトップにいて、仕事中もぼんやりしている時もそばにいてくれるように。あなたにも会いたい子がいるなら、その子もこうしてそばにいられますように。",
+    story3: "ありがとう、巧虎。一緒に過ごした13年は、本当に幸せでした。",
+    buddyStory: "これがぼくだよ 🧡"
   },
   ko: {
     title: "Ciaohu on Screen — 반려동물을 Mac 데스크탑에",
@@ -823,7 +880,16 @@ const T = {
     buddyFeatures: "정각마다 시간도 알려 줘요",
     buddyInstall: "처음엔 “확인 없이 열기”를 눌러요",
     buddyFaq: "궁금한 건 여기 있어요",
-    buddyBye: "보러 와 줘서 고마워요 💛"
+    buddyBye: "보러 와 줘서 고마워요 💛",
+    storyTitle: "차오후 이야기",
+    storyCap1: "아기 때",
+    storyCap2: "함께 외출",
+    storyCap3: "백팩은 작은 방",
+    storyCap4: "제일 좋아하던 햇살 낮잠",
+    story1: "차오후는 13년 동안 우리와 함께한 주황색 치즈 고양이예요. 2026년 11월 9일 오후, 가족의 품에서 조용히 무지개다리를 건넜어요.",
+    story2: "너무 보고 싶어서 이 작은 앱을 만들었어요. 매일 데스크톱에 머물며 일할 때도, 멍하니 있을 때도 곁에 있어 주도록요. 당신에게도 그리운 아이가 있다면, 그 아이도 이렇게 곁에 있어 주길 바라요.",
+    story3: "고마워, 차오후. 너와 함께한 13년은 정말 행복했어.",
+    buddyStory: "이게 나예요 🧡"
   },
   es: {
     title: "Ciaohu on Screen — Tu mascota en el escritorio de tu Mac",
@@ -888,7 +954,16 @@ const T = {
     buddyFeatures: "También te doy la hora en punto",
     buddyInstall: "La primera vez, pulsa “Abrir igualmente”",
     buddyFaq: "Las dudas, aquí",
-    buddyBye: "Gracias por venir a verme 💛"
+    buddyBye: "Gracias por venir a verme 💛",
+    storyTitle: "La historia de Ciaohu",
+    storyCap1: "De cachorro",
+    storyCap2: "De paseo juntos",
+    storyCap3: "La mochila era su cuartito",
+    storyCap4: "Sus tardes de sol favoritas",
+    story1: "Ciaohu era un gato atigrado naranja que compartió 13 años con nosotros. La tarde del 9 de noviembre de 2026 se fue en paz, en brazos de su familia.",
+    story2: "Lo extrañábamos tanto que hicimos esta pequeña app, para que siga en nuestro escritorio cada día, acompañándonos mientras trabajamos o soñamos despiertos. Si tú también extrañas a un peludo, ojalá pueda acompañarte así.",
+    story3: "Gracias, Ciaohu. Estos 13 años contigo fueron maravillosos.",
+    buddyStory: "Ese soy yo 🧡"
   }
 };
 const HTML_KEYS = new Set(["i3Body"]);
@@ -1126,17 +1201,17 @@ buddyPose(false);
 new IntersectionObserver(([en]) => {
   buddyState.pastHero = !en.isIntersecting && en.boundingClientRect.top < 0;
   updateBuddy();
-}).observe(desk);
+}).observe(document.getElementById("petwrap"));
 
 // 到了每個區塊說一句話（每個區塊只說一次）
-const buddyLines = { how: "buddyHow", features: "buddyFeatures", install: "buddyInstall", faq: "buddyFaq", footer: "buddyBye" };
+const buddyLines = { how: "buddyHow", features: "buddyFeatures", install: "buddyInstall", faq: "buddyFaq", story: "buddyStory", footer: "buddyBye" };
 const lineIO = new IntersectionObserver(entries => entries.forEach(en => {
   const key = en.target.id || en.target.tagName.toLowerCase();
   if (!en.isIntersecting || buddyState.seen.has(key) || !buddy.classList.contains("on")) return;
   buddyState.seen.add(key);
   setTimeout(() => say(T[select.value][buddyLines[key]]), 300);
 }), { threshold: .4 });
-["how", "features", "install", "faq"].forEach(id => lineIO.observe(document.getElementById(id)));
+["how", "features", "install", "faq", "story"].forEach(id => lineIO.observe(document.getElementById(id)));
 lineIO.observe(document.querySelector("footer"));
 
 // 拖曳：在整個視窗裡移動；沒移動就當作點一下
@@ -1219,7 +1294,7 @@ if (!reduce && "IntersectionObserver" in window) {
 
 // 捲動時各區塊輕輕浮上來
 if (document.documentElement.classList.contains("motion")) {
-  const targets = document.querySelectorAll("section h2, section .sub, .card, .install li, .note, details, .ba-wrap, .paws, footer .badge, footer .memorial, footer .links");
+  const targets = document.querySelectorAll("section h2, section .sub, .card, .install li, .note, details, .polaroid, .story-text p, .story .dates, .ba-wrap, .paws, footer .badge, footer .memorial, footer .links");
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
     en.target.classList.add("in");
