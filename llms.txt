@@ -1,0 +1,30 @@
+# Ciaohu on Screen
+
+> 免費的 macOS 桌面寵物 app。選一張寵物（貓、狗、兔子、人都可以）的照片或影片，app 會用 macOS 內建的 Vision 自動去背，讓牠浮在 Mac 桌面的角落陪你工作。全部在本機處理，不上傳、不收集資料。
+> A free macOS desktop-pet app. Pick a photo or video of your pet; it removes the background on-device with Apple's Vision framework and keeps your pet floating in a corner of your Mac desktop. Nothing is uploaded.
+
+- 網站 / Website: https://lioujhihjie.github.io/ciaohu-on-screen/
+- 下載 / Download: https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest
+- 說明 / Docs: https://github.com/lioujhihjie/ciaohu-on-screen
+- 價格 / Price: 免費 Free
+- 系統需求 / Requirements: macOS 14 Sonoma 以上，Apple Silicon 與 Intel / macOS 14+, Apple Silicon or Intel
+- 語言 / Languages: 繁體中文, English, 日本語, 한국어, Español
+- 名字由來 / Name: 紀念作者家的橘貓「巧虎」(Ciaohu) / Made in memory of the author's cat Ciaohu
+
+## 功能 Features
+
+- 照片、影片自動去背（影片使用前 15 秒）/ On-device background removal for photos and videos (first 15 s of video)
+- 寵物浮在其他視窗上方，可拖曳、縮放 / Floats above other windows; drag and resize
+- 多個素材定時輪播或隨機播放 / Rotate or shuffle multiple cut-outs
+- 整點報時，或只在整點出現 / Hourly chime, or show only on the hour
+- 點擊穿透，不擋到底下的視窗 / Click-through mode
+- 選單列圖示可自選（貓、狗、兔子、鳥⋯）/ Choose the menu bar icon
+- 內附三段巧虎影片 / Three bundled videos of Ciaohu
+
+## 常見問題 FAQ
+
+- 照片會上傳嗎？不會，全部在 Mac 本機處理。 / Are photos uploaded? No, everything runs on your Mac.
+- 只能用貓嗎？狗、兔子、鳥、人都可以。 / Only cats? Any clear subject works: dogs, rabbits, birds, people.
+- 要錢嗎？完全免費，可在 Ko-fi 贊助。 / Is it free? Yes; tips welcome on Ko-fi (https://ko-fi.com/slimehollow).
+- 第一次打開被 macOS 擋下來？到「系統設定 › 隱私權與安全性」按「強制打開」。app 沒有經過 Apple 公證，不是 app 有問題。 / Blocked on first launch? System Settings › Privacy & Security › Open Anyway (the app isn't notarized).
+- 有 Windows 版嗎？目前只有 macOS。 / Windows? macOS only for now.
