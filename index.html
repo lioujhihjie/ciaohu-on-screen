@@ -599,7 +599,12 @@ fetch("https://api.github.com/repos/lioujhihjie/ciaohu-on-screen/releases/latest
 
 // 模擬桌面：三段影片輪流播放（Safari 用 HEVC，其他瀏覽器用 WebM，都有透明背景）
 const ua = navigator.userAgent;
-const isSafari = /safari/i.test(ua) && !/chrome|chromium|crios|fxios|edg|android/i.test(ua);
+// 透明影片：WebKit（Safari 和 iPhone/iPad 上所有 app，包含 Threads、IG 的內建瀏覽器）
+// 只認得 HEVC alpha 的 .mov；Chrome、Firefox、Android 用 VP9 alpha 的 .webm。
+// 不能只看 UA 有沒有 "Safari"，Threads 之類的內建瀏覽器 UA 裡沒有這個字。
+const isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+const isAppleWebKit = isIOS || (/applewebkit/i.test(ua) && !/chrome|chromium|edg|opr|android|firefox/i.test(ua));
+const isSafari = isAppleWebKit;
 const pet = document.getElementById("pet");
 const clips = ["sitting", "eating", "sleeping"].map(name => {
   const v = document.createElement("video");
