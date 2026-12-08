@@ -9,11 +9,11 @@
 
 <p align="center">
 <a href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><b>⬇︎ ダウンロード</b></a> ·
-<a href="https://ko-fi.com/slimehollow">☕ Ko-fi</a>
+<a href="https://ko-fi.com/slimehollow">☕ 応援する</a>
 </p>
 
 <p align="center">
-<a href="README.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a>
+<a href="README.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
 </p>
 
 ## 機能
@@ -23,7 +23,7 @@
 - 時報、または鳩時計のように正時だけ表示
 - メニューバーのアイコンを選べます：猫、犬、うさぎ、鳥…
 - 巧虎の動画 3 本（おすわり・おやすみ・食べるふり）付き。不要なら削除できます
-- 日本語・英語・繁体字中国語に対応
+- 日本語・英語・繁体字中国語・韓国語・スペイン語に対応
 
 ## インストール
 

@@ -9,11 +9,11 @@
 
 <p align="center">
 <a href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><b>⬇︎ 下載最新版</b></a> ·
-<a href="https://ko-fi.com/slimehollow">☕ Ko-fi</a>
+<a href="https://ko-fi.com/slimehollow">☕ 贊助我</a>
 </p>
 
 <p align="center">
-<a href="README.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a>
+<a href="README.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
 </p>
 
 
@@ -24,7 +24,7 @@
 - 整點報時，或設定成只在整點出現，像布穀鳥鐘
 - 選單列圖示可以自己選：貓咪、狗狗、兔子、小鳥⋯⋯
 - 內附三段巧虎的影片（坐姿、睡覺、假吃），不喜歡可以刪掉
-- 介面支援繁體中文、English、日本語
+- 介面支援繁體中文、English、日本語、한국어、Español
 
 ## 下載安裝
 

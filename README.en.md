@@ -9,11 +9,11 @@ Made in memory of Ciaohu, the love of my life 💛
 
 <p align="center">
 <a href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><b>⬇︎ Download</b></a> ·
-<a href="https://ko-fi.com/slimehollow">☕ Ko-fi</a>
+<a href="https://ko-fi.com/slimehollow">☕ Support me</a>
 </p>
 
 <p align="center">
-<a href="README.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a>
+<a href="README.md">繁體中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
 </p>
 
 ## Features
@@ -23,7 +23,7 @@ Made in memory of Ciaohu, the love of my life 💛
 - Hourly chime, or only appear on the hour like a cuckoo clock
 - Pick your own menu bar icon: cat, dog, rabbit, bird…
 - Comes with three videos of Ciaohu (sitting, sleeping, and pretend eating); delete them if you like
-- English, Traditional Chinese, and Japanese
+- English, Traditional Chinese, Japanese, Korean, and Spanish
 
 ## Install
 
