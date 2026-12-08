@@ -38,6 +38,10 @@
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <script>
+// 手機、平板裝不了 Mac App：下載按鈕換成「傳到我的 Mac」（iPadOS 的 UA 會偽裝成 Mac，用觸控點判斷）
+if (/iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("mobile");
+</script>
+<script>
 // 首頁：舊的 ?lang= 網址、上次選過的語言、或瀏覽器語言不是中文時，馬上轉到該語言的頁面（搜尋引擎的爬蟲不轉）
 (() => {
   if ((document.documentElement.dataset.page || "zh") !== "zh") return;
@@ -202,6 +206,13 @@
   .hero p.lead { font-size: 19px; color: var(--ink-soft); margin: 0 0 28px; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
   .meta { font-size: 14px; color: var(--ink-soft); }
+  .send-mac { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+  .send-mac, .mac-note { display: none; }
+  html.mobile .send-mac { display: inline-flex; }
+  html.mobile .mac-note { display: block; }
+  html.mobile a.download { display: none; }
+  .mac-note { font-size: 14px; color: var(--ink-soft); margin: -4px 0 10px; text-wrap: balance; }
+  footer .mac-note { margin: -6px auto 16px; max-width: 30em; }
 
   /* mock desktop */
   .desktop { position: relative; aspect-ratio: 16 / 10.5; border-radius: 18px; overflow: hidden; user-select: none; -webkit-user-select: none;
@@ -537,8 +548,10 @@
       <p class="lead" data-i18n="heroLead">Elige una foto o un vídeo de tu mascota: el fondo se quita solo y se queda en una esquina del escritorio mientras trabajas.</p>
       <div class="cta">
         <a class="btn btn-primary download" data-goatcounter-click="download-hero" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg><span data-i18n="downloadFree">Descarga gratis</span> <span class="ver"></span></a>
+        <button type="button" class="btn btn-primary send-mac" data-goatcounter-click="send-to-mac-hero"><svg aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="sendMac">Enviar a mi Mac</span></button>
         <a class="btn btn-ghost" href="https://ko-fi.com/slimehollow" data-goatcounter-click="kofi-hero" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-coffee"/></svg><span data-i18n="support">Apóyame</span></a>
       </div>
+      <p class="mac-note" data-i18n="sendMacNote">Esta app es para Mac. Envía el enlace a tu computadora y ábrelo en tu Mac para descargarla.</p>
       <div class="meta" data-i18n="heroMeta">macOS 14 o posterior · Apple Silicon e Intel</div>
     </div>
     <div>
@@ -675,10 +688,12 @@
     <div class="memorial" data-i18n="memorial">Hecho en memoria de Ciaohu, el amor de nuestra vida 💛</div>
     <div class="links">
       <a class="btn btn-primary download" data-goatcounter-click="download-footer" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg><span data-i18n="downloadFree">Descarga gratis</span></a>
+      <button type="button" class="btn btn-primary send-mac" data-goatcounter-click="send-to-mac-footer"><svg aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="sendMac">Enviar a mi Mac</span></button>
       <a class="btn btn-ghost" href="https://ko-fi.com/slimehollow" data-goatcounter-click="kofi-footer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-coffee"/></svg><span data-i18n="support">Apóyame</span></a>
       <a class="btn btn-ghost" id="fbOpen" href="https://docs.google.com/forms/d/e/1FAIpQLSfJsf6RSDavvs0tBKjepxNnF31kK4PTbLbosXJEZFDxQ1hoXA/viewform" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="feedback">Sugerencias</span></a>
       <div class="share"><button type="button" class="btn btn-ghost share-btn" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="share">Compartir</span></button></div>
     </div>
+    <p class="mac-note" data-i18n="sendMacNote">Esta app es para Mac. Envía el enlace a tu computadora y ábrelo en tu Mac para descargarla.</p>
     <small data-i18n="footNote">Gratis · Código fuente no público</small>
     <small class="gh"><a href="https://github.com/lioujhihjie/ciaohu-on-screen/issues" target="_blank" rel="noopener" data-i18n="ghIssues">¿Prefieres GitHub? Abre un issue allí</a></small>
   </div>
@@ -806,6 +821,10 @@ const T = {
     shareCopy: "複製連結",
     shareCopied: "已複製 ✓",
     shareText: "「桌面上的巧虎」：把毛孩的照片去背，讓牠待在 Mac 桌面上陪你工作。免費、全部在本機處理 🐾",
+    sendMac: "傳到我的 Mac",
+    sendMacNote: "這是 Mac 專用的 App。把連結傳到電腦，在 Mac 上打開就能下載。",
+    sendMacText: "在 Mac 上打開這個網址，下載「桌面上的巧虎」🐾",
+    sendMacCopied: "已複製連結，貼到電腦上打開 ✓",
     fbTitle: "問題回報",
     fbSub: "遇到問題或有想法都可以告訴我，不用登入，1 分鐘就填完。",
     fbType: "這是…",
@@ -911,6 +930,10 @@ const T = {
     shareCopy: "Copy link",
     shareCopied: "Copied ✓",
     shareText: "Ciaohu on Screen: cut out a photo of your pet and keep them on your Mac desktop. Free, and everything stays on your Mac 🐾",
+    sendMac: "Send to my Mac",
+    sendMacNote: "This app is for Mac. Send the link to your computer and open it on your Mac to download.",
+    sendMacText: "Open this link on your Mac to download Ciaohu on Screen 🐾",
+    sendMacCopied: "Link copied. Open it on your Mac ✓",
     fbTitle: "Send feedback",
     fbSub: "Found a bug or have an idea? No sign-in needed — takes a minute.",
     fbType: "This is a…",
@@ -1016,6 +1039,10 @@ const T = {
     shareCopy: "リンクをコピー",
     shareCopied: "コピーしました ✓",
     shareText: "「デスクトップの巧虎」：ペットの写真を切り抜いて、Mac のデスクトップにずっといてもらえるアプリ。無料・すべて Mac の中で処理 🐾",
+    sendMac: "Mac に送る",
+    sendMacNote: "Mac 専用のアプリです。リンクをパソコンに送って、Mac で開くとダウンロードできます。",
+    sendMacText: "Mac でこのリンクを開いて「デスクトップの巧虎」をダウンロード 🐾",
+    sendMacCopied: "リンクをコピーしました。Mac で開いてください ✓",
     fbTitle: "不具合・ご要望",
     fbSub: "不具合やアイデアがあれば気軽にどうぞ。ログイン不要、1分で送れます。",
     fbType: "内容",
@@ -1121,6 +1148,10 @@ const T = {
     shareCopy: "링크 복사",
     shareCopied: "복사됨 ✓",
     shareText: "“바탕화면 위의 차오후”: 반려동물 사진의 배경을 지우고 Mac 바탕화면에 함께 있게 해 주는 앱. 무료, 모든 처리는 내 Mac에서 🐾",
+    sendMac: "내 Mac으로 보내기",
+    sendMacNote: "Mac 전용 앱입니다. 링크를 컴퓨터로 보내 Mac에서 열면 다운로드할 수 있습니다.",
+    sendMacText: "Mac에서 이 링크를 열어 “바탕화면 위의 차오후”를 다운로드하세요 🐾",
+    sendMacCopied: "링크를 복사했습니다. Mac에서 열어 주세요 ✓",
     fbTitle: "문제 제보",
     fbSub: "버그나 아이디어가 있으면 알려 주세요. 로그인 없이 1분이면 끝나요.",
     fbType: "유형",
@@ -1226,6 +1257,10 @@ const T = {
     shareCopy: "Copiar enlace",
     shareCopied: "Copiado ✓",
     shareText: "Ciaohu on Screen: recorta la foto de tu mascota y tenla en el escritorio de tu Mac. Gratis y todo se procesa en tu Mac 🐾",
+    sendMac: "Enviar a mi Mac",
+    sendMacNote: "Esta app es para Mac. Envía el enlace a tu computadora y ábrelo en tu Mac para descargarla.",
+    sendMacText: "Abre este enlace en tu Mac para descargar Ciaohu on Screen 🐾",
+    sendMacCopied: "Enlace copiado. Ábrelo en tu Mac ✓",
     fbTitle: "Enviar comentarios",
     fbSub: "¿Un error o una idea? Sin iniciar sesión, en un minuto.",
     fbType: "Es un…",
@@ -1624,6 +1659,24 @@ if (!reduce && "IntersectionObserver" in window) {
     } finally {
       send.disabled = false; send.textContent = tr("fbSend");
     }
+  });
+})();
+
+// 傳到我的 Mac：手機叫出系統分享選單（AirDrop、訊息、LINE、寄給自己…），不支援就複製連結
+(() => {
+  const tr = k => T[document.getElementById("lang").value]?.[k] ?? T.zh[k];
+  const url = () => langUrl(document.getElementById("lang").value);
+  document.querySelectorAll(".send-mac").forEach(btn => {
+    const label = btn.querySelector("span");
+    btn.addEventListener("click", async () => {
+      if (typeof navigator.share === "function") {
+        try { await navigator.share({ title: document.title, text: tr("sendMacText"), url: url() }); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      try { await navigator.clipboard.writeText(url()); } catch { prompt(tr("sendMac"), url()); return; }
+      label.textContent = tr("sendMacCopied");
+      setTimeout(() => { label.textContent = tr("sendMac"); }, 2500);
+    });
   });
 })();
 
