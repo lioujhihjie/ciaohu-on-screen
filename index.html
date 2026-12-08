@@ -153,7 +153,7 @@
     --ink: #2B2118;
     --ink-soft: #6B5A4B;
     --accent: #E07A2E;
-    --accent-dark: #C4621A;
+    --accent-dark: #A9520F;
     --line: #F0E2D2;
     --radius: 20px;
   }
@@ -181,8 +181,8 @@
   .btn svg { width: 18px; height: 18px; flex: none; }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .15s, background .15s; }
   .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(224, 122, 46, .3); }
-  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-primary { background: #BD5B14; color: #fff; box-shadow: 0 6px 18px rgba(224, 122, 46, .3); }
+  .btn-primary:hover { background: #A9520F; }
   .btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
   .btn-small { padding: 7px 14px; font-size: 14px; }
 
@@ -335,7 +335,7 @@
 
   /* motion (only when allowed) */
   footer small.gh { display: block; margin-top: 6px; }
-  footer small.gh a { color: inherit; opacity: .8; }
+  footer small.gh a { color: var(--ink-soft); }
   dialog.fb { border: 0; padding: 0; border-radius: 22px; width: min(500px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); background: var(--card); color: var(--ink); box-shadow: 0 30px 80px rgba(60, 30, 10, .3); overflow: auto; }
   dialog.fb::backdrop { background: rgba(43, 33, 24, .42); backdrop-filter: blur(4px); }
   html.motion dialog.fb[open] { animation: fbIn .32s cubic-bezier(.2,.8,.2,1); }
@@ -369,6 +369,7 @@
   @keyframes fbHop { 0% { transform: translateY(18px) scale(.9); opacity: 0; } 60% { transform: translateY(-8px); opacity: 1; } 100% { transform: none; } }
   .fb-done p { color: var(--ink-soft); margin: 6px 0 0; }
   .share { position: relative; display: inline-block; }
+  .share-btn { font: inherit; font-weight: 600; cursor: pointer; }
   .share-menu { position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 0; z-index: 20; min-width: 190px; padding: 6px; margin: 0; list-style: none; text-align: left;
     background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px rgba(60, 30, 10, .18); }
   .share-menu[hidden] { display: none; }
@@ -469,7 +470,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#"><img src="icon.png" alt="" width="32" height="32"><span data-i18n="brand">桌面上的巧虎</span></a>
+    <a class="brand" href="#"><img src="site/icon-128.webp" alt="" width="32" height="32"><span data-i18n="brand">桌面上的巧虎</span></a>
     <select id="lang" aria-label="Language" autocomplete="off">
       <option value="zh">繁體中文</option>
       <option value="en">English</option>
@@ -519,7 +520,7 @@
           <div class="mded" aria-hidden="true">♥ <span data-i18n="mDed">開發這個小工具，紀念我們這一生最愛的巧虎</span></div>
         </div>
         <div class="window" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><img src="icon.png" alt=""></div>
+        <div class="dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><img src="site/icon-128.webp" alt=""></div>
         <div class="petwrap" id="petwrap">
           <div class="bubble" aria-hidden="true"></div>
           <div class="pet" id="pet"></div>
@@ -622,7 +623,7 @@
   <div class="paws" aria-hidden="true"><svg style="--i:0"><use href="#paw"/></svg><svg style="--i:1"><use href="#paw"/></svg><svg style="--i:2"><use href="#paw"/></svg><svg style="--i:3"><use href="#paw"/></svg><svg style="--i:4"><use href="#paw"/></svg><svg style="--i:5"><use href="#paw"/></svg><svg style="--i:6"><use href="#paw"/></svg><svg style="--i:7"><use href="#paw"/></svg></div>
 <footer>
   <div class="wrap">
-    <img class="badge" src="icon.png" alt="" width="64" height="64" loading="lazy">
+    <img class="badge" src="site/icon-128.webp" alt="" width="64" height="64" loading="lazy">
     <div class="memorial" data-i18n="memorial">開發這個小工具，紀念我們這一生最愛的巧虎 💛</div>
     <div class="links">
       <a class="btn btn-primary download" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg><span data-i18n="downloadFree">免費下載</span></a>
@@ -668,7 +669,7 @@
     <p class="fb-err" id="fbErr" hidden></p>
   </form>
   <div class="fb-done" id="fbDone" hidden>
-    <img src="site/sitting.png" alt="" width="240" height="360">
+    <img src="site/sitting.webp" alt="" width="240" height="360" loading="lazy">
     <h3 data-i18n="fbThanks">巧虎收到了 🧡</h3>
     <p data-i18n="fbThanksBody">謝謝你！我會盡快看。</p>
     <button type="button" class="btn btn-ghost" id="fbOk" data-i18n="fbOk">好</button>
@@ -1294,8 +1295,8 @@ const pet = document.getElementById("pet");
 const names = ["sitting", "sleeping", "eating"];
 const clips = names.map(name => {
   const v = document.createElement("video");
-  v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
-  v.poster = `site/${name}.png`;
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = name === "sitting" ? "auto" : "none";
+  v.poster = `site/${name}.webp`;
   v.src = isSafari ? `site/${name}.mov` : `site/${name}.webm`;
   v.setAttribute("aria-hidden", "true");
   v.draggable = false;
@@ -1305,8 +1306,10 @@ const clips = names.map(name => {
 const chips = [...document.querySelectorAll(".pose")];
 const state = { visible: true, auto: true, chime: true, through: false };
 let current = 0, rotateTimer = null;
+function warm(i) { const v = clips[i]; if (v && v.preload !== "auto") { v.preload = "auto"; v.load(); } }
 function show(i) {
   current = i;
+  warm(i); setTimeout(() => warm((i + 1) % clips.length), 3000); // 稍後先把下一段載好，輪播時不會卡
   clips.forEach((v, k) => {
     if (k === i) { v.classList.add("on"); v.play().catch(() => {}); }
     else { v.classList.remove("on"); setTimeout(() => { if (k !== current) v.pause(); }, 700); }
@@ -1417,8 +1420,8 @@ const buddy = document.getElementById("buddy"), buddyBubble = document.getElemen
 const buddyX = document.getElementById("buddyX"), buddyBack = document.getElementById("buddyBack");
 const buddyClips = ["sitting", "sleeping"].map((name, k) => {
   const v = document.createElement("video");
-  v.muted = true; v.loop = true; v.playsInline = true; v.preload = k === 0 ? "auto" : "metadata";
-  v.poster = `site/${name}.png`;
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = k === 0 ? "auto" : "none";
+  v.poster = `site/${name}.webp`;
   v.src = isSafari ? `site/${name}.mov` : `site/${name}.webm`;
   v.draggable = false;
   buddy.insertBefore(v, buddyX);
