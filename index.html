@@ -297,8 +297,14 @@
     font: inherit; font-size: 14px; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .15s; }
   .pose:hover { transform: translateY(-1px); border-color: #E5CDB4; }
   .pose[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .hint { display: inline-block; margin-top: 2px; color: var(--accent-dark); font-weight: 600; }
-  .caption { font-size: 14px; color: var(--ink-soft); text-align: center; margin: 12px 0 0; }
+  .hint { display: block; margin-top: 2px; color: var(--accent-dark); font-weight: 600; }
+  .caption { font-size: 14px; color: var(--ink-soft); text-align: center; margin: 12px auto 0; max-width: 560px; text-wrap: balance; }
+  .caption > span { display: block; }
+  /* 換行：避免最後一行只剩一兩個字；日文依詞組斷行、韓文不在單字中間斷 */
+  p, li, figcaption, summary, .sub, .hint { text-wrap: pretty; }
+  .caption > span, .sub, .story .dates { text-wrap: balance; }
+  html:lang(ja) body { word-break: auto-phrase; }
+  html:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
 
   /* sections */
   section { padding: 56px 0; }
@@ -566,7 +572,7 @@
         <button type="button" class="pose" data-i18n="pose2">睡覺</button>
         <button type="button" class="pose" data-i18n="pose3">假吃</button>
       </div>
-      <p class="caption"><span data-i18n="caption">實際的樣子：巧虎待在其他視窗上面，每隔一段時間換一個動作</span><br><span class="hint" data-i18n="hint">試試看：拖著巧虎走、點牠一下，或點選單列的貓咪圖示</span></p>
+      <p class="caption"><span data-i18n="caption">實際的樣子：巧虎待在其他視窗上面，每隔一段時間換一個動作</span><span class="hint" data-i18n="hint">試試看：拖著巧虎走、點牠一下，或點選單列的貓咪圖示</span></p>
     </div>
   </div>
 
@@ -1300,10 +1306,11 @@ select.addEventListener("change", () => {
   const url = new URL(location.href);
   if (url.searchParams.has("lang")) { url.searchParams.set("lang", lang); history.replaceState(null, "", url); }
   apply(lang);
+  tick(); // 假桌面的時鐘也換成該語言的格式
 });
 apply(pickLang());
 // 瀏覽器「上一頁」或還原表單時可能把選單改回舊值，重新對齊目前語言
-window.addEventListener("pageshow", () => apply(pickLang()));
+window.addEventListener("pageshow", () => { apply(pickLang()); if (typeof tick === "function") try { tick(); } catch {} });
 
 // 最新版的直接下載連結
 fetch("https://api.github.com/repos/lioujhihjie/ciaohu-on-screen/releases/latest")
