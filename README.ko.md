@@ -9,6 +9,7 @@
 
 <p align="center">
 <a href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><b>⬇︎ 다운로드</b></a> ·
+<a href="https://lioujhihjie.github.io/ciaohu-on-screen/?lang=ko">🌐 웹사이트</a> ·
 <a href="https://ko-fi.com/slimehollow">☕ 후원하기</a>
 </p>
 

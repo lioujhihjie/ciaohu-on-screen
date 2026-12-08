@@ -9,6 +9,7 @@
 
 <p align="center">
 <a href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><b>⬇︎ 下載最新版</b></a> ·
+<a href="https://lioujhihjie.github.io/ciaohu-on-screen/">🌐 官方網站</a> ·
 <a href="https://ko-fi.com/slimehollow">☕ 贊助我</a>
 </p>
 
