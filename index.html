@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciaohu on Screen — 讓毛孩待在你的 Mac 桌面上</title>
+<meta name="description" content="把寵物的照片和影片去背，讓牠們待在你的 Mac 桌面上。免費，macOS 14 以上。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ciaohu on Screen">
+<meta property="og:description" content="把寵物的照片和影片去背，讓牠們待在你的 Mac 桌面上。免費，macOS 14 以上。">
+<meta property="og:image" content="https://lioujhihjie.github.io/ciaohu-on-screen/site/og.png">
+<meta property="og:url" content="https://lioujhihjie.github.io/ciaohu-on-screen/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root {
+    --bg: #FFF8F0;
+    --card: #FFFFFF;
+    --ink: #2B2118;
+    --ink-soft: #6B5A4B;
+    --accent: #E07A2E;
+    --accent-dark: #C4621A;
+    --line: #F0E2D2;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", "Noto Sans TC", sans-serif;
+    line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(255, 248, 240, .88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; }
+  .brand img { width: 32px; height: 32px; }
+  select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .15s, background .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(224, 122, 46, .3); }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+  .btn-small { padding: 7px 14px; font-size: 14px; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; padding: 64px 0 40px; }
+  .hero h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.2; margin: 0 0 16px; letter-spacing: -.01em; }
+  .hero p.lead { font-size: 19px; color: var(--ink-soft); margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .meta { font-size: 14px; color: var(--ink-soft); }
+
+  /* mock desktop */
+  .desktop { position: relative; aspect-ratio: 16 / 10.5; border-radius: 18px; overflow: hidden;
+    background: linear-gradient(135deg, #F8D2A8 0%, #F1A47A 55%, #E58A6B 100%);
+    box-shadow: 0 30px 60px rgba(90, 50, 20, .22), 0 0 0 1px rgba(0,0,0,.06); }
+  .menubar { position: absolute; inset: 0 0 auto 0; height: 26px; background: rgba(255,255,255,.55); backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 0 12px; font-size: 12px; color: #3a2a1d; }
+  .menubar .left { margin-right: auto; font-weight: 600; }
+  .menubar .cat { display: inline-flex; padding: 2px 6px; border-radius: 6px; background: rgba(0,0,0,.08); }
+  .menubar svg { width: 14px; height: 14px; }
+  .window { position: absolute; left: 7%; top: 16%; width: 52%; height: 50%; border-radius: 12px; background: rgba(255,255,255,.9);
+    box-shadow: 0 12px 30px rgba(0,0,0,.15); padding: 30px 18px 14px; }
+  .window::before { content: ""; position: absolute; top: 11px; left: 12px; width: 8px; height: 8px; border-radius: 50%;
+    background: #FF5F57; box-shadow: 13px 0 #FEBC2E, 26px 0 #28C840; }
+  .window i { display: block; height: 8px; border-radius: 4px; background: #EADFD3; margin: 0 0 10px; }
+  .window i:nth-child(2) { width: 80%; } .window i:nth-child(3) { width: 92%; } .window i:nth-child(4) { width: 60%; } .window i:nth-child(5) { width: 75%; }
+  .pet { position: absolute; right: 5%; bottom: 0; height: 68%; aspect-ratio: 0.66; }
+  .pet video, .pet img { position: absolute; bottom: 0; right: 0; height: 100%; width: auto; opacity: 0; transition: opacity .6s ease; }
+  .pet .on { opacity: 1; }
+  .bubble { position: absolute; right: 9%; bottom: 70%; z-index: 2; padding: 6px 14px; border-radius: 14px; font-weight: 600; font-size: 15px;
+    background: rgba(40, 30, 22, .82); color: #fff; backdrop-filter: blur(8px); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; }
+  .bubble.show { opacity: 1; transform: none; }
+  .caption { font-size: 14px; color: var(--ink-soft); text-align: center; margin-top: 14px; }
+
+  /* sections */
+  section { padding: 56px 0; }
+  h2 { font-size: clamp(26px, 3.2vw, 34px); margin: 0 0 8px; text-align: center; }
+  .sub { text-align: center; color: var(--ink-soft); margin: 0 0 36px; }
+  .grid { display: grid; gap: 18px; }
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .features { grid-template-columns: repeat(3, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .card h3 { margin: 10px 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; }
+  .emoji { font-size: 30px; line-height: 1; }
+
+  /* install */
+  .install { max-width: 760px; margin: 0 auto; }
+  .install ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  .install li { counter-increment: s; position: relative; padding: 18px 20px 18px 66px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; }
+  .install li::before { content: counter(s); position: absolute; left: 20px; top: 18px; width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 700; }
+  .install li b { display: block; margin-bottom: 2px; }
+  .install li span { color: var(--ink-soft); font-size: 15px; }
+  .note { margin-top: 16px; padding: 16px 20px; border-radius: var(--radius); background: #FFF1E2; border: 1px dashed #F0C9A0; font-size: 15px; color: #6B4A2B; }
+  .path { display: inline-block; padding: 1px 8px; border-radius: 8px; background: #F6E8D8; font-weight: 600; color: var(--ink); }
+
+  /* faq */
+  .faq { max-width: 760px; margin: 0 auto; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--accent); font-weight: 700; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 10px 0 0; color: var(--ink-soft); font-size: 15px; }
+
+  /* footer */
+  footer { padding: 56px 0 64px; text-align: center; }
+  footer .memorial { font-size: 18px; margin-bottom: 20px; }
+  footer .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  footer small { color: var(--ink-soft); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 36px; }
+    .steps, .features { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .brand { white-space: nowrap; font-size: 15px; }
+    nav .download { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .pet video, .pet img, .bubble { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon.png" alt="">Ciaohu on Screen</a>
+    <select id="lang" aria-label="Language">
+      <option value="zh">繁體中文</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="es">Español</option>
+    </select>
+    <a class="btn btn-primary btn-small download" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest" data-i18n="navDownload">下載</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1 data-i18n="heroTitle">讓毛孩待在你的 Mac 桌面上</h1>
+      <p class="lead" data-i18n="heroLead">選一張寵物的照片或影片，自動把背景去掉，牠就會一直待在桌面角落陪你工作。</p>
+      <div class="cta">
+        <a class="btn btn-primary download" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest">⬇︎ <span data-i18n="downloadFree">免費下載</span> <span class="ver"></span></a>
+        <a class="btn btn-ghost" href="https://ko-fi.com/slimehollow" data-i18n="support">☕ 贊助我</a>
+      </div>
+      <div class="meta" data-i18n="heroMeta">macOS 14 以上 · Apple Silicon 和 Intel 都可以</div>
+    </div>
+    <div>
+      <div class="desktop" aria-hidden="true">
+        <div class="menubar">
+          <span class="left">Finder</span>
+          <span class="cat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3l4 5h8l4-5v10a8 8 0 0 1-16 0V3z"/></svg></span>
+          <span class="clock"></span>
+        </div>
+        <div class="window"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bubble"></div>
+        <div class="pet" id="pet"></div>
+      </div>
+      <p class="caption" data-i18n="caption">實際的樣子：巧虎待在其他視窗上面，每隔一段時間換一個動作</p>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2 data-i18n="howTitle">三個步驟就好</h2>
+    <p class="sub" data-i18n="howSub">不用自己去背，也不用會修圖</p>
+    <div class="grid steps">
+      <div class="card"><span class="num">1</span><h3 data-i18n="step1Title">選照片或影片</h3><p data-i18n="step1Body">從選單列的貓咪圖示選「匯入素材」，可以一次選很多張，或整個資料夾。</p></div>
+      <div class="card"><span class="num">2</span><h3 data-i18n="step2Title">自動去背</h3><p data-i18n="step2Body">app 會自動找出毛孩、把背景去掉。全部在你的 Mac 上處理，不會上傳。</p></div>
+      <div class="card"><span class="num">3</span><h3 data-i18n="step3Title">待在桌面上</h3><p data-i18n="step3Body">拖到喜歡的位置；按右鍵可以換素材、放大縮小或暫時隱藏。</p></div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2 data-i18n="featTitle">還可以這樣玩</h2>
+    <p class="sub" data-i18n="featSub">設定都會記住，下次打開還是一樣</p>
+    <div class="grid features">
+      <div class="card"><div class="emoji">🔄</div><h3 data-i18n="f1Title">自動輪播</h3><p data-i18n="f1Body">放很多素材，每隔一段時間自動換一個，也能隨時手動切換。</p></div>
+      <div class="card"><div class="emoji">⏰</div><h3 data-i18n="f2Title">整點報時</h3><p data-i18n="f2Body">每到整點頭上會跳出時間；也可以設定成只在整點出現，像布穀鳥鐘。</p></div>
+      <div class="card"><div class="emoji">🖱️</div><h3 data-i18n="f3Title">不擋路</h3><p data-i18n="f3Body">開啟「點擊穿透」，滑鼠會直接穿過去，不會擋到底下的視窗。</p></div>
+      <div class="card"><div class="emoji">🐾</div><h3 data-i18n="f4Title">選單列圖示</h3><p data-i18n="f4Body">貓咪、狗狗、兔子、小鳥⋯⋯挑一個跟你家毛孩一樣的。</p></div>
+      <div class="card"><div class="emoji">🎬</div><h3 data-i18n="f5Title">內附巧虎影片</h3><p data-i18n="f5Body">一打開就有巧虎坐著、睡覺、假吃三段影片，不喜歡可以刪掉。</p></div>
+      <div class="card"><div class="emoji">🌏</div><h3 data-i18n="f6Title">五種語言</h3><p data-i18n="f6Body">繁體中文、English、日本語、한국어、Español，跟著系統語言自動切換。</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2 data-i18n="instTitle">怎麼安裝</h2>
+    <p class="sub" data-i18n="instSub">第一次打開會多一個步驟，照著做就好</p>
+    <div class="install">
+      <ol>
+        <li><b data-i18n="i1Title">下載並解壓縮</b><span data-i18n="i1Body">按上面的「免費下載」，打開下載的 zip 檔。</span></li>
+        <li><b data-i18n="i2Title">拖進「應用程式」</b><span data-i18n="i2Body">把「Ciaohu on Screen」拖到「應用程式」資料夾。</span></li>
+        <li><b data-i18n="i3Title">第一次打開：按「強制打開」</b><span data-i18n="i3Body">先雙擊打開一次，看到警告按「完成」。再到 <span class="path">系統設定 › 隱私權與安全性</span>，捲到最下面按「強制打開」。之後就能正常打開了。</span></li>
+      </ol>
+      <div class="note" data-i18n="instNote">為什麼會被擋？因為我沒有付費的 Apple 開發者帳號，app 沒有經過 Apple 公證，不是 app 有問題。打開後，螢幕最上面的選單列會出現貓咪圖示，所有功能都從這裡開始。</div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 data-i18n="faqTitle">常見問題</h2>
+    <p class="sub" data-i18n="faqSub">&nbsp;</p>
+    <div class="faq">
+      <details><summary data-i18n="q1">我的照片會被上傳嗎？</summary><p data-i18n="a1">不會。去背是用 macOS 內建的功能，全部在你的 Mac 上處理，app 不會連網、也不會收集任何資料。</p></details>
+      <details><summary data-i18n="q2">需要什麼樣的 Mac？</summary><p data-i18n="a2">macOS 14 Sonoma 以上。Apple Silicon（M 系列）和 Intel Mac 都可以。</p></details>
+      <details><summary data-i18n="q3">只有貓可以嗎？</summary><p data-i18n="a3">狗、兔子、鳥、人都可以，只要照片裡的主角清楚就能去背。</p></details>
+      <details><summary data-i18n="q4">影片有限制嗎？</summary><p data-i18n="a4">會使用影片的前 15 秒，沒有聲音。影片越長、畫質越高，處理時間越久，處理中可以隨時取消。</p></details>
+      <details><summary data-i18n="q5">要錢嗎？</summary><p data-i18n="a5">完全免費。如果喜歡，歡迎在 Ko-fi 請我喝杯咖啡。</p></details>
+      <details><summary data-i18n="q6">要怎麼移除？</summary><p data-i18n="a6">從選單列的貓咪圖示選「結束」，再把 app 從「應用程式」丟到垃圾桶。想連素材一起刪掉，再刪除 ~/Library/Application Support/CiaohuOnScreen 資料夾。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="memorial" data-i18n="memorial">開發這個小工具，紀念我們這一生最愛的巧虎 💛</div>
+    <div class="links">
+      <a class="btn btn-primary download" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest">⬇︎ <span data-i18n="downloadFree">免費下載</span></a>
+      <a class="btn btn-ghost" href="https://ko-fi.com/slimehollow" data-i18n="support">☕ 贊助我</a>
+      <a class="btn btn-ghost" href="https://github.com/lioujhihjie/ciaohu-on-screen/issues" data-i18n="feedback">💬 問題回報</a>
+    </div>
+    <small data-i18n="footNote">免費使用 · 程式碼不公開</small>
+  </div>
+</footer>
+
+<script>
+const T = {
+  zh: {
+    title: "Ciaohu on Screen — 讓毛孩待在你的 Mac 桌面上",
+    navDownload: "下載", heroTitle: "讓毛孩待在你的 Mac 桌面上",
+    heroLead: "選一張寵物的照片或影片，自動把背景去掉，牠就會一直待在桌面角落陪你工作。",
+    downloadFree: "免費下載", support: "☕ 贊助我", heroMeta: "macOS 14 以上 · Apple Silicon 和 Intel 都可以",
+    caption: "實際的樣子：巧虎待在其他視窗上面，每隔一段時間換一個動作",
+    howTitle: "三個步驟就好", howSub: "不用自己去背，也不用會修圖",
+    step1Title: "選照片或影片", step1Body: "從選單列的貓咪圖示選「匯入素材」，可以一次選很多張，或整個資料夾。",
+    step2Title: "自動去背", step2Body: "app 會自動找出毛孩、把背景去掉。全部在你的 Mac 上處理，不會上傳。",
+    step3Title: "待在桌面上", step3Body: "拖到喜歡的位置；按右鍵可以換素材、放大縮小或暫時隱藏。",
+    featTitle: "還可以這樣玩", featSub: "設定都會記住，下次打開還是一樣",
+    f1Title: "自動輪播", f1Body: "放很多素材，每隔一段時間自動換一個，也能隨時手動切換。",
+    f2Title: "整點報時", f2Body: "每到整點頭上會跳出時間；也可以設定成只在整點出現，像布穀鳥鐘。",
+    f3Title: "不擋路", f3Body: "開啟「點擊穿透」，滑鼠會直接穿過去，不會擋到底下的視窗。",
+    f4Title: "選單列圖示", f4Body: "貓咪、狗狗、兔子、小鳥⋯⋯挑一個跟你家毛孩一樣的。",
+    f5Title: "內附巧虎影片", f5Body: "一打開就有巧虎坐著、睡覺、假吃三段影片，不喜歡可以刪掉。",
+    f6Title: "五種語言", f6Body: "繁體中文、English、日本語、한국어、Español，跟著系統語言自動切換。",
+    instTitle: "怎麼安裝", instSub: "第一次打開會多一個步驟，照著做就好",
+    i1Title: "下載並解壓縮", i1Body: "按上面的「免費下載」，打開下載的 zip 檔。",
+    i2Title: "拖進「應用程式」", i2Body: "把「Ciaohu on Screen」拖到「應用程式」資料夾。",
+    i3Title: "第一次打開：按「強制打開」",
+    i3Body: "先雙擊打開一次，看到警告按「完成」。再到 <span class=\"path\">系統設定 › 隱私權與安全性</span>，捲到最下面按「強制打開」。之後就能正常打開了。",
+    instNote: "為什麼會被擋？因為我沒有付費的 Apple 開發者帳號，app 沒有經過 Apple 公證，不是 app 有問題。打開後，螢幕最上面的選單列會出現貓咪圖示，所有功能都從這裡開始。",
+    faqTitle: "常見問題",
+    q1: "我的照片會被上傳嗎？", a1: "不會。去背是用 macOS 內建的功能，全部在你的 Mac 上處理，app 不會連網、也不會收集任何資料。",
+    q2: "需要什麼樣的 Mac？", a2: "macOS 14 Sonoma 以上。Apple Silicon（M 系列）和 Intel Mac 都可以。",
+    q3: "只有貓可以嗎？", a3: "狗、兔子、鳥、人都可以，只要照片裡的主角清楚就能去背。",
+    q4: "影片有限制嗎？", a4: "會使用影片的前 15 秒，沒有聲音。影片越長、畫質越高，處理時間越久，處理中可以隨時取消。",
+    q5: "要錢嗎？", a5: "完全免費。如果喜歡，歡迎在 Ko-fi 請我喝杯咖啡。",
+    q6: "要怎麼移除？", a6: "從選單列的貓咪圖示選「結束」，再把 app 從「應用程式」丟到垃圾桶。想連素材一起刪掉，再刪除 ~/Library/Application Support/CiaohuOnScreen 資料夾。",
+    memorial: "開發這個小工具，紀念我們這一生最愛的巧虎 💛", feedback: "💬 問題回報", footNote: "免費使用 · 程式碼不公開",
+    bubble: "下午3:00"
+  },
+  en: {
+    title: "Ciaohu on Screen — Keep your pet on your Mac desktop",
+    navDownload: "Download", heroTitle: "Keep your pet on your Mac desktop",
+    heroLead: "Pick a photo or video of your pet. The background is removed automatically, and your pet stays in the corner of your desktop while you work.",
+    downloadFree: "Free download", support: "☕ Support me", heroMeta: "macOS 14 or later · Apple Silicon and Intel",
+    caption: "What it really looks like: Ciaohu stays on top of your windows and changes poses every so often",
+    howTitle: "Just three steps", howSub: "No manual cutting, no photo-editing skills needed",
+    step1Title: "Pick photos or videos", step1Body: "Click the cat in the menu bar and choose Import. Pick several at once, or a whole folder.",
+    step2Title: "Background removed", step2Body: "The app finds your pet and removes the background, all on your Mac. Nothing is uploaded.",
+    step3Title: "On your desktop", step3Body: "Drag it anywhere. Right-click to switch, resize, or hide it for a while.",
+    featTitle: "More to play with", featSub: "Every setting is remembered for next time",
+    f1Title: "Auto rotate", f1Body: "Keep lots of cut-outs and switch on a timer, or by hand whenever you like.",
+    f2Title: "Hourly chime", f2Body: "The time pops up every hour, or have your pet appear only on the hour like a cuckoo clock.",
+    f3Title: "Stays out of the way", f3Body: "Turn on Click Through and the mouse passes straight through to the windows underneath.",
+    f4Title: "Menu bar icon", f4Body: "Cat, dog, rabbit, bird… pick the one that matches your pet.",
+    f5Title: "Ciaohu included", f5Body: "Comes with three videos of Ciaohu sitting, sleeping, and pretend eating. Delete them if you like.",
+    f6Title: "Five languages", f6Body: "English, Traditional Chinese, Japanese, Korean, and Spanish, following your system language.",
+    instTitle: "How to install", instSub: "Opening it the first time takes one extra step",
+    i1Title: "Download and unzip", i1Body: "Click Free download above and open the zip file.",
+    i2Title: "Drag into Applications", i2Body: "Drag “Ciaohu on Screen” into your Applications folder.",
+    i3Title: "First launch: click “Open Anyway”",
+    i3Body: "Double-click it once and click Done on the warning. Then go to <span class=\"path\">System Settings › Privacy &amp; Security</span>, scroll to the bottom, and click “Open Anyway”. After that it opens normally.",
+    instNote: "Why is it blocked? I don't have a paid Apple developer account, so the app isn't notarized by Apple — nothing is wrong with the app. Once it's open, look for the cat icon in the menu bar at the top of the screen; everything starts there.",
+    faqTitle: "FAQ",
+    q1: "Are my photos uploaded?", a1: "No. Background removal uses a built-in macOS feature and runs entirely on your Mac. The app doesn't go online or collect any data.",
+    q2: "Which Macs does it run on?", a2: "macOS 14 Sonoma or later, on Apple Silicon (M-series) or Intel Macs.",
+    q3: "Does it only work with cats?", a3: "Dogs, rabbits, birds, people — anything works as long as the subject is clear in the photo.",
+    q4: "Are there limits on videos?", a4: "The first 15 seconds are used, without sound. Longer, higher-resolution videos take longer to process, and you can cancel any time.",
+    q5: "Does it cost anything?", a5: "It's completely free. If you like it, you can buy me a coffee on Ko-fi.",
+    q6: "How do I remove it?", a6: "Choose Quit from the cat icon in the menu bar, then drag the app from Applications to the Trash. To delete your cut-outs too, remove the ~/Library/Application Support/CiaohuOnScreen folder.",
+    memorial: "Made in memory of Ciaohu, the love of our lives 💛", feedback: "💬 Feedback", footNote: "Free to use · Source code not public",
+    bubble: "3:00 PM"
+  },
+  ja: {
+    title: "Ciaohu on Screen — ペットを Mac のデスクトップに",
+    navDownload: "ダウンロード", heroTitle: "ペットを Mac のデスクトップに",
+    heroLead: "ペットの写真や動画を選ぶだけで、背景を自動で切り抜き。作業中もずっとデスクトップの隅にいてくれます。",
+    downloadFree: "無料ダウンロード", support: "☕ 応援する", heroMeta: "macOS 14 以降 · Apple Silicon・Intel 対応",
+    caption: "実際の様子：巧虎がほかのウインドウの上にいて、しばらくすると動きが変わります",
+    howTitle: "3 ステップだけ", howSub: "自分で切り抜く必要も、画像編集の知識もいりません",
+    step1Title: "写真や動画を選ぶ", step1Body: "メニューバーの猫アイコンから「素材を読み込む」を選択。まとめて選んだり、フォルダごと読み込めます。",
+    step2Title: "自動で切り抜き", step2Body: "アプリがペットを見つけて背景を消します。処理はすべて Mac の中で、アップロードはしません。",
+    step3Title: "デスクトップに", step3Body: "好きな場所へドラッグ。右クリックで切り替え、拡大・縮小、一時的に隠すこともできます。",
+    featTitle: "こんな使い方も", featSub: "設定はすべて記憶され、次に開いても同じです",
+    f1Title: "自動で切り替え", f1Body: "たくさんの素材を時間ごとに切り替え。いつでも手動でも切り替えられます。",
+    f2Title: "時報", f2Body: "毎正時に時刻が表示されます。鳩時計のように正時だけ表示することもできます。",
+    f3Title: "じゃまにならない", f3Body: "「クリックを透過」をオンにすると、マウスが通り抜けて下のウインドウを操作できます。",
+    f4Title: "メニューバーのアイコン", f4Body: "猫、犬、うさぎ、鳥…うちの子に合わせて選べます。",
+    f5Title: "巧虎の動画つき", f5Body: "おすわり・おやすみ・食べるふりの 3 本の動画が最初から入っています。不要なら削除できます。",
+    f6Title: "5 つの言語", f6Body: "日本語・英語・繁体字中国語・韓国語・スペイン語。システムの言語に合わせて切り替わります。",
+    instTitle: "インストール", instSub: "初めて開くときだけ、ひと手間あります",
+    i1Title: "ダウンロードして解凍", i1Body: "上の「無料ダウンロード」を押して、zip ファイルを開きます。",
+    i2Title: "「アプリケーション」へドラッグ", i2Body: "「Ciaohu on Screen」を「アプリケーション」フォルダへドラッグします。",
+    i3Title: "初回は「このまま開く」",
+    i3Body: "一度ダブルクリックして、警告が出たら「完了」。次に <span class=\"path\">システム設定 › プライバシーとセキュリティ</span> を一番下までスクロールして「このまま開く」をクリック。以降は普通に開けます。",
+    instNote: "なぜブロックされるの？有料の Apple デベロッパアカウントを持っていないため Apple の公証を受けていないだけで、アプリに問題があるわけではありません。開くと画面上部のメニューバーに猫のアイコンが表示され、すべてはここから始まります。",
+    faqTitle: "よくある質問",
+    q1: "写真はアップロードされますか？", a1: "いいえ。切り抜きは macOS の内蔵機能を使い、すべて Mac の中で処理されます。アプリはネットに接続せず、データも収集しません。",
+    q2: "どの Mac で使えますか？", a2: "macOS 14 Sonoma 以降の、Apple Silicon（M シリーズ）または Intel の Mac で使えます。",
+    q3: "猫だけですか？", a3: "犬、うさぎ、鳥、人も OK。写真の主役がはっきりしていれば切り抜けます。",
+    q4: "動画に制限はありますか？", a4: "最初の 15 秒だけを音声なしで使います。長い・高画質な動画ほど時間がかかり、処理中はいつでも中止できます。",
+    q5: "お金はかかりますか？", a5: "完全に無料です。気に入ったら Ko-fi でコーヒーをおごってください。",
+    q6: "アンインストールするには？", a6: "メニューバーの猫アイコンから「終了」を選び、アプリを「アプリケーション」からゴミ箱へ。素材も消すには ~/Library/Application Support/CiaohuOnScreen フォルダを削除してください。",
+    memorial: "私たちが生涯でいちばん愛した巧虎（チャオフー）に捧げて 💛", feedback: "💬 不具合・ご要望", footNote: "無料 · ソースコード非公開",
+    bubble: "15:00"
+  },
+  ko: {
+    title: "Ciaohu on Screen — 반려동물을 Mac 데스크탑에",
+    navDownload: "다운로드", heroTitle: "반려동물을 Mac 데스크탑에",
+    heroLead: "반려동물 사진이나 동영상을 고르면 배경이 자동으로 지워지고, 일하는 동안 데스크탑 한쪽에서 함께해 줍니다.",
+    downloadFree: "무료 다운로드", support: "☕ 후원하기", heroMeta: "macOS 14 이상 · Apple Silicon과 Intel 지원",
+    caption: "실제 모습: 차오후가 다른 윈도우 위에 머물며 가끔씩 동작이 바뀝니다",
+    howTitle: "세 단계면 끝", howSub: "직접 배경을 지우거나 사진 편집을 할 줄 몰라도 됩니다",
+    step1Title: "사진이나 동영상 고르기", step1Body: "메뉴 막대의 고양이 아이콘에서 ‘가져오기’를 선택하세요. 여러 장이나 폴더째로도 고를 수 있습니다.",
+    step2Title: "자동 배경 제거", step2Body: "앱이 반려동물을 찾아 배경을 지웁니다. 모든 처리는 Mac 안에서 하며 업로드하지 않습니다.",
+    step3Title: "데스크탑에 머물기", step3Body: "원하는 곳으로 드래그하세요. 오른쪽 클릭으로 바꾸기, 크기 조절, 잠시 숨기기를 할 수 있습니다.",
+    featTitle: "이런 것도 돼요", featSub: "모든 설정은 기억되어 다음에 열어도 그대로입니다",
+    f1Title: "자동으로 바꾸기", f1Body: "여러 항목을 일정 시간마다 바꾸고, 언제든 직접 바꿀 수도 있습니다.",
+    f2Title: "정각 알림", f2Body: "매 정각마다 시간이 나타나고, 뻐꾸기시계처럼 정각에만 나타나게 할 수도 있습니다.",
+    f3Title: "방해하지 않기", f3Body: "‘클릭 통과’를 켜면 마우스가 그대로 통과해 아래 윈도우를 조작할 수 있습니다.",
+    f4Title: "메뉴 막대 아이콘", f4Body: "고양이, 강아지, 토끼, 새… 우리 아이와 닮은 걸로 고르세요.",
+    f5Title: "차오후 동영상 포함", f5Body: "앉아 있기, 자기, 먹는 척하기 세 개의 동영상이 들어 있습니다. 필요 없으면 지울 수 있습니다.",
+    f6Title: "다섯 가지 언어", f6Body: "한국어, 繁體中文, English, 日本語, Español. 시스템 언어에 따라 자동으로 바뀝니다.",
+    instTitle: "설치 방법", instSub: "처음 열 때만 한 단계가 더 있습니다",
+    i1Title: "다운로드 후 압축 풀기", i1Body: "위의 ‘무료 다운로드’를 눌러 zip 파일을 엽니다.",
+    i2Title: "응용 프로그램으로 드래그", i2Body: "“Ciaohu on Screen”을 응용 프로그램 폴더로 드래그합니다.",
+    i3Title: "처음 열 때: “확인 없이 열기”",
+    i3Body: "한 번 더블 클릭해 열고 경고가 나오면 “완료”를 누르세요. 그다음 <span class=\"path\">시스템 설정 › 개인정보 보호 및 보안</span>을 맨 아래까지 스크롤해 “확인 없이 열기”를 클릭하면, 이후로는 평소처럼 열립니다.",
+    instNote: "왜 막히나요? 유료 Apple 개발자 계정이 없어서 Apple 공증을 받지 않았을 뿐, 앱에 문제가 있는 것은 아닙니다. 열고 나면 화면 맨 위 메뉴 막대에 고양이 아이콘이 나타나며, 모든 기능은 여기서 시작합니다.",
+    faqTitle: "자주 묻는 질문",
+    q1: "사진이 업로드되나요?", a1: "아니요. 배경 제거는 macOS 내장 기능을 사용해 모두 Mac 안에서 처리됩니다. 앱은 인터넷에 연결하지 않고 어떤 데이터도 수집하지 않습니다.",
+    q2: "어떤 Mac에서 쓸 수 있나요?", a2: "macOS 14 Sonoma 이상의 Apple Silicon(M 시리즈) 또는 Intel Mac에서 쓸 수 있습니다.",
+    q3: "고양이만 되나요?", a3: "강아지, 토끼, 새, 사람도 됩니다. 사진 속 주인공이 뚜렷하면 배경을 지울 수 있습니다.",
+    q4: "동영상에 제한이 있나요?", a4: "처음 15초만 소리 없이 사용합니다. 길고 화질이 높을수록 오래 걸리며, 처리 중 언제든 취소할 수 있습니다.",
+    q5: "유료인가요?", a5: "완전히 무료입니다. 마음에 드시면 Ko-fi에서 커피 한 잔 사 주세요.",
+    q6: "어떻게 삭제하나요?", a6: "메뉴 막대의 고양이 아이콘에서 ‘종료’를 고른 뒤, 응용 프로그램에서 앱을 휴지통으로 옮기세요. 항목까지 지우려면 ~/Library/Application Support/CiaohuOnScreen 폴더를 삭제하세요.",
+    memorial: "우리가 평생 가장 사랑한 차오후를 기억하며 만들었습니다 💛", feedback: "💬 문제 신고", footNote: "무료 · 소스 코드 비공개",
+    bubble: "오후 3:00"
+  },
+  es: {
+    title: "Ciaohu on Screen — Tu mascota en el escritorio de tu Mac",
+    navDownload: "Descargar", heroTitle: "Tu mascota en el escritorio de tu Mac",
+    heroLead: "Elige una foto o un vídeo de tu mascota: el fondo se quita solo y se queda en una esquina del escritorio mientras trabajas.",
+    downloadFree: "Descarga gratis", support: "☕ Apóyame", heroMeta: "macOS 14 o posterior · Apple Silicon e Intel",
+    caption: "Así se ve de verdad: Ciaohu se queda sobre tus ventanas y cambia de postura de vez en cuando",
+    howTitle: "Solo tres pasos", howSub: "Sin recortar a mano y sin saber editar fotos",
+    step1Title: "Elige fotos o vídeos", step1Body: "Haz clic en el gato de la barra de menús y elige Importar. Puedes elegir varios a la vez o una carpeta entera.",
+    step2Title: "Fondo eliminado", step2Body: "La app encuentra a tu mascota y quita el fondo, todo dentro de tu Mac. No se sube nada.",
+    step3Title: "En tu escritorio", step3Body: "Arrástrala donde quieras. Con clic derecho puedes cambiarla, ajustar el tamaño u ocultarla un rato.",
+    featTitle: "Y además", featSub: "Todos los ajustes se recuerdan para la próxima vez",
+    f1Title: "Cambio automático", f1Body: "Guarda muchos recortes y cámbialos cada cierto tiempo, o a mano cuando quieras.",
+    f2Title: "Aviso de cada hora", f2Body: "Cada hora en punto aparece la hora; o haz que tu mascota salga solo a la hora en punto, como un reloj de cuco.",
+    f3Title: "No estorba", f3Body: "Activa Dejar pasar los clics y el ratón atravesará el recorte hasta las ventanas de debajo.",
+    f4Title: "Icono de la barra de menús", f4Body: "Gato, perro, conejo, pájaro… elige el que se parezca a tu mascota.",
+    f5Title: "Con vídeos de Ciaohu", f5Body: "Incluye tres vídeos de Ciaohu sentado, durmiendo y fingiendo comer. Puedes eliminarlos si quieres.",
+    f6Title: "Cinco idiomas", f6Body: "Español, inglés, chino tradicional, japonés y coreano, según el idioma de tu sistema.",
+    instTitle: "Cómo instalarla", instSub: "La primera vez que la abras hay un paso más",
+    i1Title: "Descarga y descomprime", i1Body: "Pulsa Descarga gratis arriba y abre el archivo zip.",
+    i2Title: "Arrástrala a Aplicaciones", i2Body: "Arrastra “Ciaohu on Screen” a la carpeta Aplicaciones.",
+    i3Title: "Primera vez: “Abrir igualmente”",
+    i3Body: "Ábrela una vez con doble clic y cierra el aviso. Luego ve a <span class=\"path\">Ajustes del Sistema › Privacidad y seguridad</span>, desplázate hasta abajo y haz clic en “Abrir igualmente”. Después se abrirá con normalidad.",
+    instNote: "¿Por qué se bloquea? No tengo una cuenta de desarrollador de Apple de pago, así que la app no está notarizada por Apple; la app no tiene ningún problema. Al abrirla, aparecerá un icono de gato en la barra de menús, arriba de la pantalla: todo empieza ahí.",
+    faqTitle: "Preguntas frecuentes",
+    q1: "¿Se suben mis fotos?", a1: "No. El recorte usa una función integrada de macOS y se hace por completo en tu Mac. La app no se conecta a internet ni recopila datos.",
+    q2: "¿En qué Mac funciona?", a2: "macOS 14 Sonoma o posterior, en Mac con Apple Silicon (serie M) o Intel.",
+    q3: "¿Solo sirve para gatos?", a3: "Perros, conejos, pájaros, personas… funciona con cualquiera si el protagonista se ve claro en la foto.",
+    q4: "¿Hay límites para los vídeos?", a4: "Se usan los primeros 15 segundos, sin sonido. Los vídeos más largos o de más calidad tardan más, y puedes cancelar en cualquier momento.",
+    q5: "¿Cuesta algo?", a5: "Es totalmente gratis. Si te gusta, puedes invitarme a un café en Ko-fi.",
+    q6: "¿Cómo la desinstalo?", a6: "Elige Salir en el icono del gato de la barra de menús y arrastra la app de Aplicaciones a la Papelera. Para borrar también tus recortes, elimina la carpeta ~/Library/Application Support/CiaohuOnScreen.",
+    memorial: "Hecho en memoria de Ciaohu, el amor de nuestra vida 💛", feedback: "💬 Sugerencias", footNote: "Gratis · Código fuente no público",
+    bubble: "15:00"
+  }
+};
+const HTML_KEYS = new Set(["i3Body"]);
+const htmlLang = { zh: "zh-Hant", en: "en", ja: "ja", ko: "ko", es: "es" };
+
+function pickLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && T[q]) return q;
+  const saved = localStorage.getItem("lang");
+  if (saved && T[saved]) return saved;
+  for (const l of navigator.languages || [navigator.language]) {
+    const code = (l || "").toLowerCase();
+    if (code.startsWith("zh")) return "zh";
+    for (const k of ["ja", "ko", "es", "en"]) if (code.startsWith(k)) return k;
+  }
+  return "zh";
+}
+
+function apply(lang) {
+  const t = T[lang];
+  document.documentElement.lang = htmlLang[lang];
+  document.title = t.title;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = t[el.dataset.i18n];
+    if (v === undefined) return;
+    if (HTML_KEYS.has(el.dataset.i18n)) el.innerHTML = v; else el.textContent = v;
+  });
+  document.querySelector(".bubble").textContent = t.bubble;
+  document.getElementById("lang").value = lang;
+}
+
+const select = document.getElementById("lang");
+select.addEventListener("change", () => { localStorage.setItem("lang", select.value); apply(select.value); });
+apply(pickLang());
+
+// 最新版的直接下載連結
+fetch("https://api.github.com/repos/lioujhihjie/ciaohu-on-screen/releases/latest")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(rel => {
+    const asset = (rel.assets || []).find(a => a.name.endsWith(".zip"));
+    if (!asset) return;
+    document.querySelectorAll("a.download").forEach(a => a.href = asset.browser_download_url);
+    document.querySelectorAll(".ver").forEach(s => s.textContent = rel.tag_name);
+  })
+  .catch(() => {});
+
+// 模擬桌面：三段影片輪流播放（Safari 用 HEVC，其他瀏覽器用 WebM，都有透明背景）
+const ua = navigator.userAgent;
+const isSafari = /safari/i.test(ua) && !/chrome|chromium|crios|fxios|edg|android/i.test(ua);
+const pet = document.getElementById("pet");
+const clips = ["sitting", "eating", "sleeping"].map(name => {
+  const v = document.createElement("video");
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+  v.poster = `site/${name}.png`;
+  v.src = isSafari ? `site/${name}.mov` : `site/${name}.webm`;
+  v.setAttribute("aria-hidden", "true");
+  pet.appendChild(v);
+  return v;
+});
+let current = 0;
+function show(i) {
+  clips.forEach((v, k) => {
+    if (k === i) { v.classList.add("on"); v.play().catch(() => {}); }
+    else { v.classList.remove("on"); setTimeout(() => v.pause(), 700); }
+  });
+}
+show(0);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduce) setInterval(() => { current = (current + 1) % clips.length; show(current); }, 7000);
+
+// 整點報時泡泡：每輪出現一次
+const bubble = document.querySelector(".bubble");
+function ring() { bubble.classList.add("show"); setTimeout(() => bubble.classList.remove("show"), 3200); }
+setTimeout(ring, 1800);
+if (!reduce) setInterval(ring, 14000);
+
+// 選單列時鐘
+const clock = document.querySelector(".clock");
+function tick() { clock.textContent = new Date().toLocaleTimeString(document.documentElement.lang, { hour: "numeric", minute: "2-digit" }); }
+tick(); setInterval(tick, 30000);
+</script>
+</body>
+</html>
