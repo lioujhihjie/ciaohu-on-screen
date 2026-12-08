@@ -8,7 +8,9 @@
 <meta name="keywords" content="Mac 桌面寵物, 桌面貓咪, 寵物去背, 照片去背, Mac 選單列 app, desktop pet, Mac desktop cat, macOS, Ciaohu, 巧虎">
 <meta name="author" content="lioujhihjie">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FFF8F0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF8F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1612" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://lioujhihjie.github.io/ciaohu-on-screen/">
 <link rel="alternate" hreflang="zh-Hant" href="https://lioujhihjie.github.io/ciaohu-on-screen/">
 <link rel="alternate" hreflang="en" href="https://lioujhihjie.github.io/ciaohu-on-screen/?lang=en">
@@ -456,6 +458,39 @@
     .btn, .pet video, .pet img, .bubble, .card, .pose, .petwrap { transition: none; }
     .card:hover, .pose:hover, .btn:hover { transform: none; }
     .buddy, .buddy-bubble { transition: opacity .2s; translate: none; }
+  }
+
+  /* 深色模式：跟著系統設定（晚上滑手機不刺眼）。假桌面本身是 Mac 畫面的示意圖，維持原色。 */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1C1612;
+      --card: #28201A;
+      --ink: #F3E9DF;
+      --ink-soft: #C2B2A2;
+      --accent: #E9873A;
+      --accent-dark: #F2A466;
+      --line: #3B3028;
+    }
+    nav { background: rgba(28, 22, 18, .86); }
+    select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23C2B2A2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    select:hover, .pose:hover { border-color: #5A4838; }
+    .btn-primary { box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+    .pose[aria-pressed="true"] { color: var(--bg); }
+    .band { background: #231B16; box-shadow: 0 0 0 100vmax #231B16; }
+    .note { background: #2D2219; border-color: #6A4A2C; color: #EBCFB2; }
+    .ba { background: repeating-conic-gradient(#2E251F 0 25%, #3A2F27 0 50%) 0 0 / 22px 22px; }
+    .buddy-bubble { background: var(--card); box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+    .story .dates { background: #3A2A1E; }
+    .polaroid { background: #EFE7DE; box-shadow: 0 10px 28px rgba(0, 0, 0, .4); }
+    .polaroid figcaption { color: #5E4D3F; }
+    footer .badge { box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+    dialog.fb { box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+    dialog.fb::backdrop { background: rgba(0, 0, 0, .55); }
+    .fb-x { background: #3A2E26; }
+    .fb-x:hover { background: #4A3B30; }
+    .fb input[type=text], .fb input[type=email], .fb input[type=url], .fb textarea, .fb select, .fb-types span { background-color: #201914; }
+    .share-menu { box-shadow: 0 16px 40px rgba(0, 0, 0, .5); }
+    .share-menu a:hover, .share-menu button:hover, .share-menu a:focus-visible, .share-menu button:focus-visible { background: #3A2E26; }
   }
 </style>
 </head>
