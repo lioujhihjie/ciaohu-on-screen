@@ -410,6 +410,11 @@ if (/iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/macintosh/i.test(
   html.motion .fb-done:not([hidden]) img { animation: fbHop .9s cubic-bezier(.3,.7,.3,1.4); }
   @keyframes fbHop { 0% { transform: translateY(18px) scale(.9); opacity: 0; } 60% { transform: translateY(-8px); opacity: 1; } 100% { transform: none; } }
   .fb-done p { color: var(--ink-soft); margin: 6px 0 0; }
+  dialog.kofi { width: min(440px, calc(100vw - 24px)); }
+  .kofi-body { padding: 24px 22px 18px; }
+  .kofi-note { margin: 0 0 14px; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+  .kofi-frame { display: block; width: 100%; height: 600px; max-height: calc(100dvh - 190px); border: 0; border-radius: 14px; background: #fff; }
+  .kofi-alt { display: block; margin-top: 12px; text-align: center; font-size: 13.5px; color: var(--ink-soft); }
   .share { position: relative; display: inline-block; }
   .share-btn { font: inherit; font-weight: 600; cursor: pointer; }
   .share-menu { position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 0; z-index: 20; min-width: 190px; padding: 6px; margin: 0; list-style: none; text-align: left;
@@ -754,6 +759,15 @@ if (/iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/macintosh/i.test(
     <button type="button" class="btn btn-ghost" id="fbOk" data-i18n="fbOk">好</button>
   </div>
 </dialog>
+<dialog class="fb kofi" id="kofi" aria-labelledby="kofiTitle">
+  <button type="button" class="fb-x" id="kofiX" aria-label="Close">×</button>
+  <div class="kofi-body">
+    <h3 id="kofiTitle" data-i18n="kofiTitle">謝謝你想支持 ☕</h3>
+    <p class="kofi-note" data-i18n="kofiNote">贊助透過 Ko-fi。面板上的名稱 Slime Hollow 是我的另一個作品，贊助一樣會到我這裡。</p>
+    <iframe class="kofi-frame" id="kofiFrame" title="Ko-fi" loading="lazy"></iframe>
+    <a class="kofi-alt" href="https://ko-fi.com/slimehollow" target="_blank" rel="noopener" data-goatcounter-click="kofi-open-site" data-i18n="kofiOpen">面板沒出現？在 Ko-fi 開啟</a>
+  </div>
+</dialog>
 
 <div class="buddy" id="buddy" aria-hidden="true">
   <div class="buddy-bubble" id="buddyBubble"></div>
@@ -841,6 +855,9 @@ const T = {
     sendMacNote: "這是 Mac 專用的 App。把連結傳到電腦，在 Mac 上打開就能下載。",
     sendMacText: "在 Mac 上打開這個網址，下載「桌面上的巧虎」🐾",
     sendMacCopied: "已複製連結，貼到電腦上打開 ✓",
+    kofiTitle: "謝謝你想支持 ☕",
+    kofiNote: "贊助透過 Ko-fi。面板上的名稱 Slime Hollow 是我的另一個作品，贊助一樣會到我這裡。",
+    kofiOpen: "面板沒出現？在 Ko-fi 開啟",
     fbTitle: "問題回報",
     fbSub: "遇到問題或有想法都可以告訴我，不用登入，1 分鐘就填完。",
     fbType: "這是…",
@@ -950,6 +967,9 @@ const T = {
     sendMacNote: "This app is for Mac. Send the link to your computer and open it on your Mac to download.",
     sendMacText: "Open this link on your Mac to download Ciaohu on Screen 🐾",
     sendMacCopied: "Link copied. Open it on your Mac ✓",
+    kofiTitle: "Thank you for your support ☕",
+    kofiNote: "Tips go through Ko-fi. “Slime Hollow” on the panel is my other project, and your tip still comes to me.",
+    kofiOpen: "Panel not showing? Open on Ko-fi",
     fbTitle: "Send feedback",
     fbSub: "Found a bug or have an idea? No sign-in needed — takes a minute.",
     fbType: "This is a…",
@@ -1059,6 +1079,9 @@ const T = {
     sendMacNote: "Mac 専用のアプリです。リンクをパソコンに送って、Mac で開くとダウンロードできます。",
     sendMacText: "Mac でこのリンクを開いて「デスクトップの巧虎」をダウンロード 🐾",
     sendMacCopied: "リンクをコピーしました。Mac で開いてください ✓",
+    kofiTitle: "応援ありがとうございます ☕",
+    kofiNote: "Ko-fi を通じて送られます。パネルに表示される「Slime Hollow」は私の別の作品で、応援はちゃんと私に届きます。",
+    kofiOpen: "パネルが表示されない場合は Ko-fi で開く",
     fbTitle: "不具合・ご要望",
     fbSub: "不具合やアイデアがあれば気軽にどうぞ。ログイン不要、1分で送れます。",
     fbType: "内容",
@@ -1168,6 +1191,9 @@ const T = {
     sendMacNote: "Mac 전용 앱입니다. 링크를 컴퓨터로 보내 Mac에서 열면 다운로드할 수 있습니다.",
     sendMacText: "Mac에서 이 링크를 열어 “바탕화면 위의 차오후”를 다운로드하세요 🐾",
     sendMacCopied: "링크를 복사했습니다. Mac에서 열어 주세요 ✓",
+    kofiTitle: "후원해 주셔서 감사합니다 ☕",
+    kofiNote: "후원은 Ko-fi로 진행됩니다. 패널에 보이는 “Slime Hollow”는 제 다른 작품이며, 후원은 그대로 저에게 전달됩니다.",
+    kofiOpen: "패널이 보이지 않나요? Ko-fi에서 열기",
     fbTitle: "문제 제보",
     fbSub: "버그나 아이디어가 있으면 알려 주세요. 로그인 없이 1분이면 끝나요.",
     fbType: "유형",
@@ -1277,6 +1303,9 @@ const T = {
     sendMacNote: "Esta app es para Mac. Envía el enlace a tu computadora y ábrelo en tu Mac para descargarla.",
     sendMacText: "Abre este enlace en tu Mac para descargar Ciaohu on Screen 🐾",
     sendMacCopied: "Enlace copiado. Ábrelo en tu Mac ✓",
+    kofiTitle: "Gracias por tu apoyo ☕",
+    kofiNote: "El apoyo se hace a través de Ko-fi. “Slime Hollow” en el panel es otro proyecto mío, y tu aporte me llega igual.",
+    kofiOpen: "¿No aparece el panel? Abrir en Ko-fi",
     fbTitle: "Enviar comentarios",
     fbSub: "¿Un error o una idea? Sin iniciar sesión, en un minuto.",
     fbType: "Es un…",
@@ -1676,6 +1705,20 @@ if (!reduce && "IntersectionObserver" in window) {
       send.disabled = false; send.textContent = tr("fbSend");
     }
   });
+})();
+
+// 贊助：在對話框裡嵌入 Ko-fi 的贊助面板，不用離開網頁（不支援 dialog 的舊瀏覽器照原本連到 Ko-fi）
+(() => {
+  const dlg = document.getElementById("kofi"), frame = document.getElementById("kofiFrame");
+  if (typeof dlg.showModal !== "function") return;
+  document.querySelectorAll('a.btn[href="https://ko-fi.com/slimehollow"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    if (!frame.src) frame.src = "https://ko-fi.com/slimehollow/?hidefeed=true&widget=true&embed=true&preview=true";
+    dlg.showModal();
+  }));
+  const close = () => dlg.close();
+  document.getElementById("kofiX").addEventListener("click", close);
+  dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
 })();
 
 // 傳到我的 Mac：手機叫出系統分享選單（AirDrop、訊息、LINE、寄給自己…），不支援就複製連結
