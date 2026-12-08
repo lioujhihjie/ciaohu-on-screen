@@ -1,5 +1,7 @@
 # Ciaohu on Screen
 
+繁體中文名稱：桌面上的巧虎
+
 > 免費的 macOS 桌面寵物 app。選一張寵物（貓、狗、兔子、人都可以）的照片或影片，app 會用 macOS 內建的 Vision 自動去背，讓牠浮在 Mac 桌面的角落陪你工作。全部在本機處理，不上傳、不收集資料。
 > A free macOS desktop-pet app. Pick a photo or video of your pet; it removes the background on-device with Apple's Vision framework and keeps your pet floating in a corner of your Mac desktop. Nothing is uploaded.
 

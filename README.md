@@ -1,6 +1,8 @@
 <p align="center"><img src="icon.png" width="128" alt="Ciaohu on Screen"></p>
 
-<h1 align="center">Ciaohu on Screen</h1>
+<h1 align="center">桌面上的巧虎</h1>
+
+<p align="center"><b>Ciaohu on Screen</b></p>
 
 <p align="center">
 把寵物（或任何人、任何東西）的照片和影片去背，讓牠們待在 macOS 桌面上的小工具。<br>
@@ -32,10 +34,10 @@
 需要 **macOS 14 以上**，Apple Silicon 和 Intel Mac 都可以。
 
 1. 到 [Releases](https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest) 下載 **`Ciaohu-on-Screen-x.y.z.zip`**（頁面上的「Source code」只有說明文件，不是 app）
-2. 解壓縮，打開資料夾，把「Ciaohu on Screen」拖進「應用程式」資料夾（資料夾裡也有各語言的安裝說明）
+2. 解壓縮，打開資料夾，把「桌面上的巧虎」（英文名 Ciaohu on Screen）拖進「應用程式」資料夾（資料夾裡也有各語言的安裝說明）
 3. 第一次打開會被 macOS 擋下來，說無法驗證開發者。這是因為我沒有付費的 Apple 開發者帳號，app 沒有經過 Apple 公證，不是 app 有問題：
    1. 先雙擊打開一次，看到警告後按「完成」
-   2. 打開「系統設定 › 隱私權與安全性」，捲到最下面，按 Ciaohu on Screen 旁邊的「強制打開」
+   2. 打開「系統設定 › 隱私權與安全性」，捲到最下面，按「桌面上的巧虎」（或 Ciaohu on Screen）旁邊的「強制打開」
    3. 再確認一次，之後就能正常打開了
 4. 打開後，選單列（螢幕最上面）會出現貓咪圖示，所有功能都從這裡和桌面上的素材按右鍵操作
 
