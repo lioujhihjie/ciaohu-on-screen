@@ -302,7 +302,7 @@
   .caption > span { display: block; }
   /* 換行：避免最後一行只剩一兩個字；日文依詞組斷行、韓文不在單字中間斷 */
   p, li, figcaption, summary, .sub, .hint { text-wrap: pretty; }
-  .caption > span, .sub, .story .dates { text-wrap: balance; }
+  .lead, .caption > span, .sub, .story .dates, .card p, .card span, .install li span, figcaption, .story-text p, details p { text-wrap: balance; }
   html:lang(ja) body { word-break: auto-phrase; }
   html:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
 
