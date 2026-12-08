@@ -32,7 +32,7 @@
 
 **macOS 14 以降**、Apple Silicon・Intel の Mac に対応しています。
 
-1. [Releases](https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest) から **`Ciaohu-on-Screen-x.y.z.zip`** をダウンロード（「Source code」は説明ファイルだけで、アプリではありません）
+1. [Releases](https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest) から **[`Ciaohu-on-Screen-1.0.6.zip`](https://github.com/lioujhihjie/ciaohu-on-screen/releases/download/v1.0.6/Ciaohu-on-Screen-1.0.6.zip)** をダウンロード（「Source code」は説明ファイルだけで、アプリではありません）
 2. 解凍してフォルダを開き、「デスクトップの巧虎」（英語名 Ciaohu on Screen）を「アプリケーション」フォルダへドラッグ（フォルダには各言語のインストール方法も入っています）
 3. 初めて開くと、開発元を確認できないとして macOS にブロックされます。有料の Apple デベロッパアカウントを持っていないため Apple の公証を受けていないだけで、アプリに問題があるわけではありません：
    1. 一度ダブルクリックして開き、警告が出たら「完了」を押す
