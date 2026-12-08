@@ -137,7 +137,7 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="#"><img src="icon.png" alt="">Ciaohu on Screen</a>
-    <select id="lang" aria-label="Language">
+    <select id="lang" aria-label="Language" autocomplete="off">
       <option value="zh">繁體中文</option>
       <option value="en">English</option>
       <option value="ja">日本語</option>
@@ -434,8 +434,17 @@ function apply(lang) {
 }
 
 const select = document.getElementById("lang");
-select.addEventListener("change", () => { localStorage.setItem("lang", select.value); apply(select.value); });
+select.addEventListener("change", () => {
+  const lang = select.value;
+  localStorage.setItem("lang", lang);
+  // 網址上的 ?lang= 跟著換，重新整理或分享出去都是同一個語言
+  const url = new URL(location.href);
+  if (url.searchParams.has("lang")) { url.searchParams.set("lang", lang); history.replaceState(null, "", url); }
+  apply(lang);
+});
 apply(pickLang());
+// 瀏覽器「上一頁」或還原表單時可能把選單改回舊值，重新對齊目前語言
+window.addEventListener("pageshow", () => apply(pickLang()));
 
 // 最新版的直接下載連結
 fetch("https://api.github.com/repos/lioujhihjie/ciaohu-on-screen/releases/latest")
