@@ -20,7 +20,7 @@
 - 可以放很多素材，定時自動輪播或隨時手動切換
 - 整點報時，或設定成只在整點出現，像布穀鳥鐘
 - 選單列圖示可以自己選：貓咪、狗狗、兔子、小鳥⋯⋯
-- 內附兩段巧虎的影片（坐姿、睡覺），不喜歡可以刪掉
+- 內附三段巧虎的影片（坐姿、睡覺、假吃），不喜歡可以刪掉
 - 介面支援繁體中文、English、日本語
 
 ## 下載安裝
@@ -65,7 +65,7 @@ A small macOS menu bar app that cuts the background out of photos and videos of 
 - A library of cut-outs that rotates on a timer, or switch by hand
 - Hourly chime, or only appear on the hour like a cuckoo clock
 - Pick your own menu bar icon
-- Comes with two videos of Ciaohu (sitting and sleeping); delete them if you like
+- Comes with three videos of Ciaohu (sitting, sleeping, and pretend eating); delete them if you like
 - English, Traditional Chinese, and Japanese
 
 **Install** (macOS 14 or later, Apple Silicon or Intel)
@@ -85,7 +85,7 @@ Found a bug? Open an [issue](https://github.com/lioujhihjie/ciaohu-on-screen/iss
 - たくさんの素材を時間で自動切り替え、または手動で切り替え
 - 時報、または鳩時計のように正時だけ表示
 - メニューバーのアイコンを選べます
-- 巧虎の動画（おすわり・おやすみ）付き。不要なら削除できます
+- 巧虎の動画（おすわり・おやすみ・食べるふり）付き。不要なら削除できます
 - 日本語・英語・繁体字中国語に対応
 
 **インストール**（macOS 14 以降、Apple Silicon・Intel 対応）
