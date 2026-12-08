@@ -526,7 +526,7 @@
       <option value="ko">한국어</option>
       <option value="es">Español</option>
     </select>
-    <a class="btn btn-primary btn-small download" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest" data-i18n="navDownload">다운로드</a>
+    <a class="btn btn-primary btn-small download" data-goatcounter-click="download-nav" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest" data-i18n="navDownload">다운로드</a>
   </div>
 </nav>
 
@@ -536,8 +536,8 @@
       <h1 data-i18n="heroTitle">반려동물을 Mac 데스크탑에</h1>
       <p class="lead" data-i18n="heroLead">반려동물 사진이나 동영상을 고르면 배경이 자동으로 지워지고, 일하는 동안 데스크탑 한쪽에서 함께해 줍니다.</p>
       <div class="cta">
-        <a class="btn btn-primary download" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg><span data-i18n="downloadFree">무료 다운로드</span> <span class="ver"></span></a>
-        <a class="btn btn-ghost" href="https://ko-fi.com/slimehollow" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-coffee"/></svg><span data-i18n="support">후원하기</span></a>
+        <a class="btn btn-primary download" data-goatcounter-click="download-hero" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg><span data-i18n="downloadFree">무료 다운로드</span> <span class="ver"></span></a>
+        <a class="btn btn-ghost" href="https://ko-fi.com/slimehollow" data-goatcounter-click="kofi-hero" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-coffee"/></svg><span data-i18n="support">후원하기</span></a>
       </div>
       <div class="meta" data-i18n="heroMeta">macOS 14 이상 · Apple Silicon과 Intel 지원</div>
     </div>
@@ -674,8 +674,8 @@
     <img class="badge" src="../site/icon-128.webp" alt="" width="64" height="64" loading="lazy">
     <div class="memorial" data-i18n="memorial">우리가 평생 가장 사랑한 차오후를 기억하며 만들었습니다 💛</div>
     <div class="links">
-      <a class="btn btn-primary download" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg><span data-i18n="downloadFree">무료 다운로드</span></a>
-      <a class="btn btn-ghost" href="https://ko-fi.com/slimehollow" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-coffee"/></svg><span data-i18n="support">후원하기</span></a>
+      <a class="btn btn-primary download" data-goatcounter-click="download-footer" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg><span data-i18n="downloadFree">무료 다운로드</span></a>
+      <a class="btn btn-ghost" href="https://ko-fi.com/slimehollow" data-goatcounter-click="kofi-footer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-coffee"/></svg><span data-i18n="support">후원하기</span></a>
       <a class="btn btn-ghost" id="fbOpen" href="https://docs.google.com/forms/d/e/1FAIpQLSfJsf6RSDavvs0tBKjepxNnF31kK4PTbLbosXJEZFDxQ1hoXA/viewform" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="feedback">문제 신고</span></a>
       <div class="share"><button type="button" class="btn btn-ghost share-btn" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="share">공유</span></button></div>
     </div>
@@ -1707,5 +1707,6 @@ const clock = document.querySelector(".clock");
 function tick() { clock.textContent = new Date().toLocaleTimeString(document.documentElement.lang, { hour: "numeric", minute: "2-digit" }); }
 tick(); setInterval(tick, 30000);
 </script>
+<script data-goatcounter="https://lioujhihjie.goatcounter.com/count" async src="../site/count.js"></script>
 </body>
 </html>
