@@ -224,7 +224,7 @@
   .petwrap { position: absolute; right: 5%; bottom: 0; height: 68%; aspect-ratio: 0.66; z-index: 3; cursor: grab; touch-action: none;
     transition: opacity .35s, scale .35s; }
   .petwrap.dragging { cursor: grabbing; }
-  .petwrap.lifted .pet { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 14%); mask-image: linear-gradient(to top, transparent 0, #000 14%); }
+  .petwrap.lifted.flat .pet { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 14%); mask-image: linear-gradient(to top, transparent 0, #000 14%); }
   .petwrap.dragging .pet { filter: drop-shadow(0 14px 12px rgba(60, 30, 10, .3)); }
   .petwrap.hidden { opacity: 0; scale: .9; pointer-events: none; }
   .petwrap.through { pointer-events: none; }
@@ -1274,6 +1274,7 @@ function show(i) {
     else { v.classList.remove("on"); setTimeout(() => { if (k !== current) v.pause(); }, 700); }
   });
   chips.forEach((c, k) => c.setAttribute("aria-pressed", String(k === i)));
+  petwrap.classList.toggle("flat", i === 2); // 假吃的素材底部是切齊的
 }
 function restartRotate() {
   clearInterval(rotateTimer);
