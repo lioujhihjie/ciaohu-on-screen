@@ -224,6 +224,7 @@
   .petwrap { position: absolute; right: 5%; bottom: 0; height: 68%; aspect-ratio: 0.66; z-index: 3; cursor: grab; touch-action: none;
     transition: opacity .35s, scale .35s; }
   .petwrap.dragging { cursor: grabbing; }
+  .petwrap.lifted .pet { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 14%); mask-image: linear-gradient(to top, transparent 0, #000 14%); }
   .petwrap.dragging .pet { filter: drop-shadow(0 14px 12px rgba(60, 30, 10, .3)); }
   .petwrap.hidden { opacity: 0; scale: .9; pointer-events: none; }
   .petwrap.through { pointer-events: none; }
@@ -1292,7 +1293,7 @@ function ring() {
 setTimeout(ring, 1800);
 if (!reduce) setInterval(() => { if (state.chime) ring(); }, 14000);
 
-// 拖著巧虎沿著桌面底部左右走（素材底部是切齊的，往上拖會看到切邊）；沒有移動就當作點一下，冒愛心
+// 拖著巧虎在假桌面裡自由移動（選單列以下、不出框）；離開底部時腳邊淡出，避免看到素材切齊的底邊；沒有移動就當作點一下，冒愛心
 let offset = { x: 0, y: 0 }, drag = null;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 petwrap.addEventListener("pointerdown", e => {
@@ -1300,9 +1301,11 @@ petwrap.addEventListener("pointerdown", e => {
   e.preventDefault();
   petwrap.setPointerCapture(e.pointerId);
   const d = desk.getBoundingClientRect(), w = petwrap.getBoundingClientRect();
-  const baseL = w.left - offset.x;
-  drag = { sx: e.clientX, sy: e.clientY, ox: offset.x, moved: false,
-    minX: d.left - baseL, maxX: d.right - (baseL + w.width) };
+  const baseL = w.left - offset.x, baseT = w.top - offset.y;
+  const bar = desk.querySelector(".menubar")?.offsetHeight || 26;
+  drag = { sx: e.clientX, sy: e.clientY, ox: offset.x, oy: offset.y, moved: false,
+    minX: d.left - baseL, maxX: d.right - (baseL + w.width),
+    minY: Math.min(0, d.top + bar + 4 - baseT), maxY: 0 };
   petwrap.classList.add("dragging");
 });
 petwrap.addEventListener("pointermove", e => {
@@ -1310,8 +1313,9 @@ petwrap.addEventListener("pointermove", e => {
   const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
   if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
   if (!drag.moved) return;
-  offset = { x: clamp(drag.ox + dx, drag.minX, drag.maxX), y: 0 };
-  petwrap.style.translate = `${offset.x}px 0`;
+  offset = { x: clamp(drag.ox + dx, drag.minX, drag.maxX), y: clamp(drag.oy + dy, drag.minY, drag.maxY) };
+  petwrap.style.translate = `${offset.x}px ${offset.y}px`;
+  petwrap.classList.toggle("lifted", offset.y < -2);
 });
 petwrap.addEventListener("pointerup", e => {
   if (!drag) return;
@@ -1320,7 +1324,7 @@ petwrap.addEventListener("pointerup", e => {
   if (tapped) love(e.clientX, e.clientY);
 });
 petwrap.addEventListener("pointercancel", () => { drag = null; petwrap.classList.remove("dragging"); });
-window.addEventListener("resize", () => { offset = { x: 0, y: 0 }; petwrap.style.translate = ""; });
+window.addEventListener("resize", () => { offset = { x: 0, y: 0 }; petwrap.style.translate = ""; petwrap.classList.remove("lifted"); });
 
 function love(cx, cy, host = desk) {
   // host 是假桌面時用相對座標；是 body 時用 fixed 座標
