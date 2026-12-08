@@ -245,6 +245,33 @@
   .mmenu .mded { display: flex; gap: 6px; padding: 3px 10px 2px 22px; color: #ab9d8f; font-size: 11.5px; white-space: normal; max-width: 300px; }
   @keyframes menuin { from { opacity: 0; transform: scale(.96); } }
   .heart, .meow { position: absolute; z-index: 7; pointer-events: none; translate: -50% -50%; }
+  .heart.fixed, .meow.fixed { position: fixed; z-index: 40; }
+
+  /* 陪你逛網頁的小巧虎 */
+  .buddy { position: fixed; right: 18px; bottom: 10px; z-index: 30; height: 132px; aspect-ratio: .66; touch-action: none; cursor: grab;
+    opacity: 0; translate: 0 40px; pointer-events: none; transition: opacity .35s, translate .6s cubic-bezier(.34, 1.56, .64, 1); }
+  .buddy.on { opacity: 1; translate: 0 0; pointer-events: auto; }
+  .buddy.dragging { cursor: grabbing; transition: opacity .35s; }
+  .buddy video { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; opacity: 0; transition: opacity .6s; pointer-events: none;
+    filter: drop-shadow(0 8px 10px rgba(60, 30, 10, .25)); }
+  .buddy video.on { opacity: 1; }
+  .buddy.dragging video { filter: drop-shadow(0 16px 16px rgba(60, 30, 10, .3)); }
+  .buddy-x { position: absolute; top: 4px; right: -4px; z-index: 2; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%;
+    background: rgba(40, 30, 22, .78); color: #fff; font: 700 15px/24px sans-serif; cursor: pointer; opacity: 0; transition: opacity .2s; }
+  .buddy:hover .buddy-x, .buddy-x:focus-visible { opacity: 1; }
+  @media (hover: none) { .buddy-x { opacity: .8; } }
+  .buddy-bubble { position: absolute; right: 30%; bottom: 100%; margin-bottom: 4px; width: max-content; max-width: 230px; padding: 7px 12px;
+    border-radius: 14px 14px 4px 14px; background: #fff; color: var(--ink); font-size: 13.5px; font-weight: 600; line-height: 1.45;
+    box-shadow: 0 8px 22px rgba(90, 50, 20, .16), 0 0 0 1px var(--line); opacity: 0; transform: translateY(6px) scale(.94);
+    transform-origin: bottom right; transition: opacity .3s, transform .4s cubic-bezier(.34, 1.56, .64, 1); pointer-events: none; }
+  .buddy.left .buddy-bubble { right: auto; left: 30%; border-radius: 14px 14px 14px 4px; transform-origin: bottom left; }
+  .buddy-bubble.show { opacity: 1; transform: none; }
+  .buddy-back { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; box-shadow: 0 8px 20px rgba(90, 50, 20, .14); transition: transform .15s; }
+  .buddy-back:hover { transform: translateY(-2px); }
+  .buddy-back svg { width: 16px; height: 16px; fill: var(--accent); }
+  .buddy-back[hidden] { display: none; }
   .heart { font-size: 18px; animation: heart 1.1s ease-out forwards; }
   @keyframes heart {
     0% { opacity: 0; transform: translate(0, 0) scale(.4); }
@@ -358,11 +385,14 @@
     .mmenu { font-size: 11px; min-width: 60%; }
     .bubble { font-size: 13px; padding: 4px 10px; }
     .dock { gap: 4px; padding: 0 5px; border-radius: 9px; }
+    .buddy { height: 96px; right: 10px; }
+    .buddy-bubble { font-size: 12.5px; max-width: 190px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .btn, .pet video, .pet img, .bubble, .card, .pose, .petwrap { transition: none; }
     .card:hover, .pose:hover, .btn:hover { transform: none; }
+    .buddy, .buddy-bubble { transition: opacity .2s; translate: none; }
   }
 </style>
 </head>
@@ -523,6 +553,12 @@
   </div>
 </footer>
 
+<div class="buddy" id="buddy" aria-hidden="true">
+  <div class="buddy-bubble" id="buddyBubble"></div>
+  <button type="button" class="buddy-x" id="buddyX" tabindex="-1">×</button>
+</div>
+<button type="button" class="buddy-back" id="buddyBack" hidden><svg aria-hidden="true"><use href="#paw"/></svg><span data-i18n="buddyBack">叫巧虎回來</span></button>
+
 <script>
 // 動畫只在使用者沒有開「減少動態效果」時才啟用
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -583,7 +619,16 @@ const T = {
     baBody: "這是巧虎坐在沙發上的照片。匯入之後，app 會自動找出毛孩、把背景去掉，剩下的就是會待在你桌面上的樣子。",
     baBefore: "原圖",
     baAfter: "去背後",
-    baLabel: "去背前後對比"
+    baLabel: "去背前後對比",
+    buddyClose: "請巧虎先離開",
+    buddyBack: "叫巧虎回來",
+    buddyHi: "我跟著你喔～",
+    buddyReturn: "我回來了！",
+    buddyHow: "三步就好，很簡單",
+    buddyFeatures: "我還會整點報時喔",
+    buddyInstall: "第一次記得按「強制打開」",
+    buddyFaq: "有問題都在這裡",
+    buddyBye: "謝謝你來看我 💛"
   },
   en: {
     title: "Ciaohu on Screen — Keep your pet on your Mac desktop",
@@ -639,7 +684,16 @@ const T = {
     baBody: "This is Ciaohu sitting on the sofa. Once imported, the app finds your pet and removes the background on its own. What's left is what stays on your desktop.",
     baBefore: "Original",
     baAfter: "Cut out",
-    baLabel: "Before and after"
+    baLabel: "Before and after",
+    buddyClose: "Send Ciaohu away",
+    buddyBack: "Bring Ciaohu back",
+    buddyHi: "I'll tag along!",
+    buddyReturn: "I'm back!",
+    buddyHow: "Just three steps, easy",
+    buddyFeatures: "I can tell the time on the hour, too",
+    buddyInstall: "First time? Click “Open Anyway”",
+    buddyFaq: "Questions? Answers are here",
+    buddyBye: "Thanks for visiting me 💛"
   },
   ja: {
     title: "Ciaohu on Screen — ペットを Mac のデスクトップに",
@@ -695,7 +749,16 @@ const T = {
     baBody: "ソファに座る巧虎の写真です。読み込むと、アプリがペットを見つけて背景を自動で切り抜きます。残った部分がデスクトップに表示されます。",
     baBefore: "元の写真",
     baAfter: "切り抜き後",
-    baLabel: "切り抜き前と後"
+    baLabel: "切り抜き前と後",
+    buddyClose: "巧虎をしまう",
+    buddyBack: "巧虎を呼ぶ",
+    buddyHi: "ついていくね〜",
+    buddyReturn: "ただいま！",
+    buddyHow: "3ステップだけ、かんたん",
+    buddyFeatures: "時報もできるよ",
+    buddyInstall: "初回は「このまま開く」をね",
+    buddyFaq: "質問はここにあるよ",
+    buddyBye: "会いに来てくれてありがとう 💛"
   },
   ko: {
     title: "Ciaohu on Screen — 반려동물을 Mac 데스크탑에",
@@ -751,7 +814,16 @@ const T = {
     baBody: "소파에 앉아 있는 차오후 사진이에요. 가져오면 앱이 반려동물을 찾아 배경을 자동으로 지워요. 남은 모습이 데스크탑에 머물게 됩니다.",
     baBefore: "원본",
     baAfter: "배경 제거 후",
-    baLabel: "배경 제거 전후"
+    baLabel: "배경 제거 전후",
+    buddyClose: "차오후 잠시 보내기",
+    buddyBack: "차오후 다시 부르기",
+    buddyHi: "따라갈게요~",
+    buddyReturn: "다시 왔어요!",
+    buddyHow: "세 단계면 끝, 쉬워요",
+    buddyFeatures: "정각마다 시간도 알려 줘요",
+    buddyInstall: "처음엔 “확인 없이 열기”를 눌러요",
+    buddyFaq: "궁금한 건 여기 있어요",
+    buddyBye: "보러 와 줘서 고마워요 💛"
   },
   es: {
     title: "Ciaohu on Screen — Tu mascota en el escritorio de tu Mac",
@@ -807,7 +879,16 @@ const T = {
     baBody: "Esta es una foto de Ciaohu sentado en el sofá. Al importarla, la app encuentra a tu mascota y quita el fondo sola. Lo que queda es lo que se quedará en tu escritorio.",
     baBefore: "Original",
     baAfter: "Recortado",
-    baLabel: "Antes y después"
+    baLabel: "Antes y después",
+    buddyClose: "Despedir a Ciaohu",
+    buddyBack: "Traer a Ciaohu",
+    buddyHi: "¡Te acompaño!",
+    buddyReturn: "¡Ya volví!",
+    buddyHow: "Solo tres pasos, fácil",
+    buddyFeatures: "También te doy la hora en punto",
+    buddyInstall: "La primera vez, pulsa “Abrir igualmente”",
+    buddyFaq: "Las dudas, aquí",
+    buddyBye: "Gracias por venir a verme 💛"
   }
 };
 const HTML_KEYS = new Set(["i3Body"]);
@@ -839,6 +920,8 @@ function apply(lang) {
   document.getElementById("lang").value = lang;
   document.querySelector(".poses").setAttribute("aria-label", t.poses);
   document.getElementById("baRange").setAttribute("aria-label", t.baLabel);
+  document.getElementById("buddyX").setAttribute("aria-label", t.buddyClose);
+  document.getElementById("buddyX").title = t.buddyClose;
   // 讓搜尋引擎看到各語言版本自己的網址和說明
   const base = "https://lioujhihjie.github.io/ciaohu-on-screen/";
   const own = lang === "zh" ? base : base + "?lang=" + lang;
@@ -953,26 +1036,28 @@ petwrap.addEventListener("pointerup", e => {
 petwrap.addEventListener("pointercancel", () => { drag = null; petwrap.classList.remove("dragging"); });
 window.addEventListener("resize", () => { offset = { x: 0, y: 0 }; petwrap.style.translate = ""; });
 
-function love(cx, cy) {
-  const d = desk.getBoundingClientRect();
-  const x = cx - d.left, y = cy - d.top;
+function love(cx, cy, host = desk) {
+  // host 是假桌面時用相對座標；是 body 時用 fixed 座標
+  const fixed = host === document.body;
+  const r = fixed ? { left: 0, top: 0 } : host.getBoundingClientRect();
+  const x = cx - r.left, y = cy - r.top;
   const hearts = reduce ? 1 : 7;
   for (let i = 0; i < hearts; i++) {
     const h = document.createElement("span");
-    h.className = "heart"; h.textContent = i % 3 === 2 ? "🧡" : "💛";
+    h.className = "heart" + (fixed ? " fixed" : ""); h.textContent = i % 3 === 2 ? "🧡" : "💛";
     h.style.left = x + "px"; h.style.top = y + "px";
     h.style.setProperty("--dx", (Math.random() * 90 - 45).toFixed(0) + "px");
     h.style.setProperty("--r", (Math.random() * 50 - 25).toFixed(0) + "deg");
     h.style.animationDelay = i * 55 + "ms";
     h.addEventListener("animationend", () => h.remove());
-    desk.appendChild(h);
+    host.appendChild(h);
   }
-  desk.querySelectorAll(".meow").forEach(m => m.remove());
+  host.querySelectorAll(":scope > .meow").forEach(m => m.remove());
   const m = document.createElement("span");
-  m.className = "meow"; m.textContent = T[select.value].meow;
+  m.className = "meow" + (fixed ? " fixed" : ""); m.textContent = T[select.value].meow;
   m.style.left = x + "px"; m.style.top = y + "px";
   m.addEventListener("animationend", () => m.remove());
-  desk.appendChild(m);
+  host.appendChild(m);
 }
 
 // 選單列貓咪圖示：仿 app 的選單，有幾個項目真的能用
@@ -997,6 +1082,115 @@ menu.addEventListener("click", e => {
   if (act === "through") { state.through = !state.through; petwrap.classList.toggle("through", state.through); }
   setMenu(false);
 });
+
+// 陪你逛網頁的小巧虎：捲過首頁的假桌面後出現在右下角
+const buddy = document.getElementById("buddy"), buddyBubble = document.getElementById("buddyBubble");
+const buddyX = document.getElementById("buddyX"), buddyBack = document.getElementById("buddyBack");
+const buddyClips = ["sitting", "sleeping"].map((name, k) => {
+  const v = document.createElement("video");
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = k === 0 ? "auto" : "metadata";
+  v.poster = `site/${name}.png`;
+  v.src = isSafari ? `site/${name}.mov` : `site/${name}.webm`;
+  v.draggable = false;
+  buddy.insertBefore(v, buddyX);
+  return v;
+});
+const buddyState = { pastHero: false, dismissed: localStorage.getItem("buddy") === "off", greeted: false, asleep: false, seen: new Set() };
+function buddyPose(sleeping) {
+  buddyState.asleep = sleeping;
+  buddyClips.forEach((v, k) => {
+    const on = (k === 1) === sleeping;
+    v.classList.toggle("on", on);
+    if (on && buddy.classList.contains("on")) v.play().catch(() => {}); else if (!on) setTimeout(() => { if (!v.classList.contains("on")) v.pause(); }, 700);
+  });
+}
+let sayTimer = null;
+function say(text, ms = 3400) {
+  if (!buddy.classList.contains("on")) return;
+  buddyBubble.textContent = text;
+  buddyBubble.classList.remove("show"); void buddyBubble.offsetWidth; buddyBubble.classList.add("show");
+  clearTimeout(sayTimer); sayTimer = setTimeout(() => buddyBubble.classList.remove("show"), ms);
+}
+function updateBuddy() {
+  const show = buddyState.pastHero && !buddyState.dismissed;
+  const was = buddy.classList.contains("on");
+  buddy.classList.toggle("on", show);
+  buddyBack.hidden = !(buddyState.pastHero && buddyState.dismissed);
+  if (show && !was) {
+    buddyPose(buddyState.asleep);
+    if (!buddyState.greeted) { buddyState.greeted = true; setTimeout(() => say(T[select.value].buddyHi), 500); }
+  }
+  if (!show) { buddyClips.forEach(v => v.pause()); buddyBubble.classList.remove("show"); }
+}
+buddyPose(false);
+new IntersectionObserver(([en]) => {
+  buddyState.pastHero = !en.isIntersecting && en.boundingClientRect.top < 0;
+  updateBuddy();
+}).observe(desk);
+
+// 到了每個區塊說一句話（每個區塊只說一次）
+const buddyLines = { how: "buddyHow", features: "buddyFeatures", install: "buddyInstall", faq: "buddyFaq", footer: "buddyBye" };
+const lineIO = new IntersectionObserver(entries => entries.forEach(en => {
+  const key = en.target.id || en.target.tagName.toLowerCase();
+  if (!en.isIntersecting || buddyState.seen.has(key) || !buddy.classList.contains("on")) return;
+  buddyState.seen.add(key);
+  setTimeout(() => say(T[select.value][buddyLines[key]]), 300);
+}), { threshold: .4 });
+["how", "features", "install", "faq"].forEach(id => lineIO.observe(document.getElementById(id)));
+lineIO.observe(document.querySelector("footer"));
+
+// 拖曳：在整個視窗裡移動；沒移動就當作點一下
+let bdrag = null;
+buddy.addEventListener("pointerdown", e => {
+  if (e.button !== 0 || e.target === buddyX) return;
+  e.preventDefault();
+  buddy.setPointerCapture(e.pointerId);
+  const r = buddy.getBoundingClientRect();
+  bdrag = { sx: e.clientX, sy: e.clientY, left: r.left, top: r.top, w: r.width, h: r.height, moved: false };
+});
+buddy.addEventListener("pointermove", e => {
+  if (!bdrag) return;
+  const dx = e.clientX - bdrag.sx, dy = e.clientY - bdrag.sy;
+  if (!bdrag.moved && Math.abs(dx) + Math.abs(dy) > 5) { bdrag.moved = true; buddy.classList.add("dragging"); }
+  if (!bdrag.moved) return;
+  const left = clamp(bdrag.left + dx, 0, innerWidth - bdrag.w), top = clamp(bdrag.top + dy, 64, innerHeight - bdrag.h);
+  Object.assign(buddy.style, { left: left + "px", top: top + "px", right: "auto", bottom: "auto" });
+  buddy.classList.toggle("left", left + bdrag.w / 2 < innerWidth / 2);
+});
+buddy.addEventListener("pointerup", e => {
+  if (!bdrag) return;
+  const tapped = !bdrag.moved;
+  bdrag = null; buddy.classList.remove("dragging");
+  if (tapped) { wake(); love(e.clientX, e.clientY, document.body); }
+});
+buddy.addEventListener("pointercancel", () => { bdrag = null; buddy.classList.remove("dragging"); });
+window.addEventListener("resize", () => {
+  if (!buddy.style.left) return;
+  const r = buddy.getBoundingClientRect();
+  buddy.style.left = clamp(r.left, 0, innerWidth - r.width) + "px";
+  buddy.style.top = clamp(r.top, 64, innerHeight - r.height) + "px";
+});
+
+// 關掉／叫回來，記在瀏覽器裡
+buddyX.addEventListener("click", e => {
+  e.stopPropagation();
+  buddyState.dismissed = true; localStorage.setItem("buddy", "off"); updateBuddy();
+  buddyBack.focus({ preventScroll: true });
+});
+buddyBack.addEventListener("click", () => {
+  buddyState.dismissed = false; localStorage.removeItem("buddy"); updateBuddy();
+  setTimeout(() => say(T[select.value].buddyReturn), 400);
+});
+
+// 一陣子沒動就睡著，一動就醒來
+let idleTimer = null;
+function wake() {
+  if (buddyState.asleep) buddyPose(false);
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => buddyPose(true), 25000);
+}
+["scroll", "pointermove", "keydown", "touchstart"].forEach(ev => addEventListener(ev, wake, { passive: true }));
+wake();
 
 // 去背前後對比滑桿
 const ba = document.getElementById("ba"), baRange = document.getElementById("baRange");
