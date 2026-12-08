@@ -31,7 +31,7 @@
 **macOS 14 以降**、Apple Silicon・Intel の Mac に対応しています。
 
 1. [Releases](https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest) から **`Ciaohu-on-Screen-x.y.z.zip`** をダウンロード（「Source code」は説明ファイルだけで、アプリではありません）
-2. 解凍して「Ciaohu on Screen」を「アプリケーション」フォルダへドラッグ
+2. 解凍してフォルダを開き、「Ciaohu on Screen」を「アプリケーション」フォルダへドラッグ（フォルダには各言語のインストール方法も入っています）
 3. 初めて開くと、開発元を確認できないとして macOS にブロックされます。有料の Apple デベロッパアカウントを持っていないため Apple の公証を受けていないだけで、アプリに問題があるわけではありません：
    1. 一度ダブルクリックして開き、警告が出たら「完了」を押す
    2. システム設定 › プライバシーとセキュリティ を一番下までスクロールし、Ciaohu on Screen の横の「このまま開く」をクリック

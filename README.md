@@ -32,7 +32,7 @@
 需要 **macOS 14 以上**，Apple Silicon 和 Intel Mac 都可以。
 
 1. 到 [Releases](https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest) 下載 **`Ciaohu-on-Screen-x.y.z.zip`**（頁面上的「Source code」只有說明文件，不是 app）
-2. 解壓縮，把「Ciaohu on Screen」拖進「應用程式」資料夾
+2. 解壓縮，打開資料夾，把「Ciaohu on Screen」拖進「應用程式」資料夾（資料夾裡也有各語言的安裝說明）
 3. 第一次打開會被 macOS 擋下來，說無法驗證開發者。這是因為我沒有付費的 Apple 開發者帳號，app 沒有經過 Apple 公證，不是 app 有問題：
    1. 先雙擊打開一次，看到警告後按「完成」
    2. 打開「系統設定 › 隱私權與安全性」，捲到最下面，按 Ciaohu on Screen 旁邊的「強制打開」

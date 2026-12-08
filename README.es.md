@@ -31,7 +31,7 @@ Hecha en memoria de Ciaohu, el amor de nuestra vida 💛
 Requiere **macOS 14 o posterior**, en Mac con Apple Silicon o Intel.
 
 1. Descarga **`Ciaohu-on-Screen-x.y.z.zip`** desde [Releases](https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest) (los archivos “Source code” solo contienen esta documentación, no la app)
-2. Descomprímelo y arrastra “Ciaohu on Screen” a la carpeta Aplicaciones
+2. Descomprímelo, abre la carpeta y arrastra “Ciaohu on Screen” a la carpeta Aplicaciones (la carpeta también incluye instrucciones de instalación en cada idioma)
 3. La primera vez que la abras, macOS la bloqueará porque no puede verificar al desarrollador. Es porque no tengo una cuenta de desarrollador de Apple de pago y la app no está notarizada por Apple; la app no tiene ningún problema:
    1. Ábrela una vez con doble clic y cierra el aviso
    2. Ve a Ajustes del Sistema › Privacidad y seguridad, desplázate hasta abajo y haz clic en “Abrir igualmente” junto a Ciaohu on Screen
