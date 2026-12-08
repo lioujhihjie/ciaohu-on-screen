@@ -1,6 +1,8 @@
 <p align="center"><img src="icon.png" width="128" alt="Ciaohu on Screen"></p>
 
-<h1 align="center">Ciaohu on Screen</h1>
+<h1 align="center">デスクトップの巧虎</h1>
+
+<p align="center"><b>Ciaohu on Screen</b></p>
 
 <p align="center">
 ペット（人でも物でも）の写真や動画の背景を切り抜いて、macOS のデスクトップに置いておける小さなアプリです。<br>
@@ -31,10 +33,10 @@
 **macOS 14 以降**、Apple Silicon・Intel の Mac に対応しています。
 
 1. [Releases](https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest) から **`Ciaohu-on-Screen-x.y.z.zip`** をダウンロード（「Source code」は説明ファイルだけで、アプリではありません）
-2. 解凍してフォルダを開き、「Ciaohu on Screen」を「アプリケーション」フォルダへドラッグ（フォルダには各言語のインストール方法も入っています）
+2. 解凍してフォルダを開き、「デスクトップの巧虎」（英語名 Ciaohu on Screen）を「アプリケーション」フォルダへドラッグ（フォルダには各言語のインストール方法も入っています）
 3. 初めて開くと、開発元を確認できないとして macOS にブロックされます。有料の Apple デベロッパアカウントを持っていないため Apple の公証を受けていないだけで、アプリに問題があるわけではありません：
    1. 一度ダブルクリックして開き、警告が出たら「完了」を押す
-   2. システム設定 › プライバシーとセキュリティ を一番下までスクロールし、Ciaohu on Screen の横の「このまま開く」をクリック
+   2. システム設定 › プライバシーとセキュリティ を一番下までスクロールし、「デスクトップの巧虎」（または Ciaohu on Screen）の横の「このまま開く」をクリック
    3. もう一度確認すると、次からは普通に開けます
 4. 画面上部のメニューバーに猫のアイコンが表示されます。操作はここと、デスクトップの素材の右クリックから行います
 
