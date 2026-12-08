@@ -57,6 +57,7 @@
   "applicationCategory": "LifestyleApplication",
   "applicationSubCategory": "Desktop pet",
   "operatingSystem": "macOS 14 or later",
+  "softwareVersion": "1.0.6",
   "processorRequirements": "Apple Silicon or Intel",
   "downloadUrl": "https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest",
   "image": "https://lioujhihjie.github.io/ciaohu-on-screen/site/og.png",
@@ -90,7 +91,8 @@
   },
   "sameAs": [
    "https://github.com/lioujhihjie/ciaohu-on-screen"
-  ]
+  ],
+  "abstract": "為了紀念陪伴作者 13 年的橘貓巧虎（2013–2026）而做的小工具。"
  },
  {
   "@context": "https://schema.org",
@@ -647,10 +649,10 @@
     <h2 data-i18n="storyTitle">巧虎的故事</h2>
     <p class="dates">2013.04.30 – 2026.11.09</p>
     <ul class="polaroids">
-      <li class="polaroid sq"><img src="site/story-kitten.webp" width="560" height="560" loading="lazy" alt=""><figcaption data-i18n="storyCap1">小時候</figcaption></li>
-      <li class="polaroid"><img src="site/story-car.webp" width="560" height="700" loading="lazy" alt=""><figcaption data-i18n="storyCap2">一起出門</figcaption></li>
-      <li class="polaroid sq"><img src="site/story-bag.webp" width="560" height="560" loading="lazy" alt=""><figcaption data-i18n="storyCap3">虎的表情好好笑</figcaption></li>
-      <li class="polaroid"><img src="site/story-sun.webp" width="560" height="700" loading="lazy" alt=""><figcaption data-i18n="storyCap4">最愛曬太陽的午後</figcaption></li>
+      <li class="polaroid sq"><img src="site/story-kitten.webp" width="560" height="560" loading="lazy" alt="巧虎：小時候"><figcaption data-i18n="storyCap1">小時候</figcaption></li>
+      <li class="polaroid"><img src="site/story-car.webp" width="560" height="700" loading="lazy" alt="巧虎：一起出門"><figcaption data-i18n="storyCap2">一起出門</figcaption></li>
+      <li class="polaroid sq"><img src="site/story-bag.webp" width="560" height="560" loading="lazy" alt="巧虎：虎的表情好好笑"><figcaption data-i18n="storyCap3">虎的表情好好笑</figcaption></li>
+      <li class="polaroid"><img src="site/story-sun.webp" width="560" height="700" loading="lazy" alt="巧虎：最愛曬太陽的午後"><figcaption data-i18n="storyCap4">最愛曬太陽的午後</figcaption></li>
     </ul>
     <div class="story-text">
       <p data-i18n="story1">巧虎是一隻橘色虎斑貓，陪我們走過了 13 年。2026 年 11 月 9 日的午後，牠在我們的懷裡安安靜靜地回到了喵星。</p>
@@ -1289,6 +1291,7 @@ function apply(lang) {
   document.getElementById("fbWhat").placeholder = t.fbWhatPh;
   document.getElementById("fbShot").placeholder = t.fbShotPh;
   document.getElementById("fbX").setAttribute("aria-label", t.fbClose);
+  document.querySelectorAll(".polaroid").forEach(li => { li.querySelector("img").alt = (lang === "zh" ? "巧虎：" : "Ciaohu: ") + li.querySelector("figcaption").textContent; });
   // 讓搜尋引擎看到各語言版本自己的網址和說明
   const base = "https://lioujhihjie.github.io/ciaohu-on-screen/";
   const own = lang === "zh" ? base : base + "?lang=" + lang;

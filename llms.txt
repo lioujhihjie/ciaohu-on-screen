@@ -10,10 +10,12 @@
 - 網站 / Website: https://lioujhihjie.github.io/ciaohu-on-screen/
 - 下載 / Download: https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest
 - 說明 / Docs: https://github.com/lioujhihjie/ciaohu-on-screen
+- 最新版本 / Latest version: 1.0.6
+- 問題回報 / Feedback: https://docs.google.com/forms/d/e/1FAIpQLSfJsf6RSDavvs0tBKjepxNnF31kK4PTbLbosXJEZFDxQ1hoXA/viewform（不用登入 / no sign-in）
 - 價格 / Price: 免費 Free
 - 系統需求 / Requirements: macOS 14 Sonoma 以上，Apple Silicon 與 Intel / macOS 14+, Apple Silicon or Intel
 - 語言 / Languages: 繁體中文, English, 日本語, 한국어, Español
-- 名字由來 / Name: 紀念作者家的橘貓「巧虎」(Ciaohu) / Made in memory of the author's cat Ciaohu
+- 名字由來 / Name: 紀念作者家的橘貓「巧虎」(Ciaohu, 2013–2026)，陪伴作者一家 13 年 / Made in memory of the author's orange tabby Ciaohu (2013–2026), who lived with the family for 13 years
 
 ## 功能 Features
 
@@ -32,3 +34,4 @@
 - 要錢嗎？完全免費，可在 Ko-fi 贊助。 / Is it free? Yes; tips welcome on Ko-fi (https://ko-fi.com/slimehollow).
 - 第一次打開被 macOS 擋下來？到「系統設定 › 隱私權與安全性」按「強制打開」。app 沒有經過 Apple 公證，不是 app 有問題。 / Blocked on first launch? System Settings › Privacy & Security › Open Anyway (the app isn't notarized).
 - 有 Windows 版嗎？目前只有 macOS。 / Windows? macOS only for now.
+- 有深色模式嗎？網站會跟著系統的深色設定。 / Dark mode? The website follows your system setting.
