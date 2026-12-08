@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-page="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,10 +13,10 @@
 <meta name="theme-color" content="#1C1612" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://lioujhihjie.github.io/ciaohu-on-screen/">
 <link rel="alternate" hreflang="zh-Hant" href="https://lioujhihjie.github.io/ciaohu-on-screen/">
-<link rel="alternate" hreflang="en" href="https://lioujhihjie.github.io/ciaohu-on-screen/?lang=en">
-<link rel="alternate" hreflang="ja" href="https://lioujhihjie.github.io/ciaohu-on-screen/?lang=ja">
-<link rel="alternate" hreflang="ko" href="https://lioujhihjie.github.io/ciaohu-on-screen/?lang=ko">
-<link rel="alternate" hreflang="es" href="https://lioujhihjie.github.io/ciaohu-on-screen/?lang=es">
+<link rel="alternate" hreflang="en" href="https://lioujhihjie.github.io/ciaohu-on-screen/en/">
+<link rel="alternate" hreflang="ja" href="https://lioujhihjie.github.io/ciaohu-on-screen/ja/">
+<link rel="alternate" hreflang="ko" href="https://lioujhihjie.github.io/ciaohu-on-screen/ko/">
+<link rel="alternate" hreflang="es" href="https://lioujhihjie.github.io/ciaohu-on-screen/es/">
 <link rel="alternate" hreflang="x-default" href="https://lioujhihjie.github.io/ciaohu-on-screen/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ciaohu on Screen">
@@ -38,6 +38,27 @@
 <meta name="twitter:image" content="https://lioujhihjie.github.io/ciaohu-on-screen/site/og.png?v=2">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<script>
+// 首頁：舊的 ?lang= 網址、上次選過的語言、或瀏覽器語言不是中文時，馬上轉到該語言的頁面（搜尋引擎的爬蟲不轉）
+(() => {
+  if ((document.documentElement.dataset.page || "zh") !== "zh") return;
+  const ok = ["zh", "en", "ja", "ko", "es"];
+  let want = new URLSearchParams(location.search).get("lang");
+  if (!ok.includes(want)) { try { want = localStorage.getItem("lang"); } catch { want = null; } }
+  if (!ok.includes(want)) {
+    want = "zh";
+    if (!/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent)) {
+      for (const l of navigator.languages || [navigator.language]) {
+        const code = (l || "").toLowerCase();
+        if (code.startsWith("zh")) break;
+        const hit = ["ja", "ko", "es", "en"].find(k => code.startsWith(k));
+        if (hit) { want = hit; break; }
+      }
+    }
+  }
+  if (want !== "zh") location.replace("https://lioujhihjie.github.io/ciaohu-on-screen/" + want + "/" + location.hash);
+})();
+</script>
 <link rel="alternate" type="text/markdown" title="LLM summary" href="https://lioujhihjie.github.io/ciaohu-on-screen/llms.txt">
 <script type="application/ld+json">
 [
@@ -1260,18 +1281,14 @@ const T = {
 const HTML_KEYS = new Set(["i3Body"]);
 const htmlLang = { zh: "zh-Hant", en: "en", ja: "ja", ko: "ko", es: "es" };
 
-function pickLang() {
-  const q = new URLSearchParams(location.search).get("lang");
-  if (q && T[q]) return q;
-  const saved = localStorage.getItem("lang");
-  if (saved && T[saved]) return saved;
-  for (const l of navigator.languages || [navigator.language]) {
-    const code = (l || "").toLowerCase();
-    if (code.startsWith("zh")) return "zh";
-    for (const k of ["ja", "ko", "es", "en"]) if (code.startsWith(k)) return k;
-  }
-  return "zh";
-}
+// 每個語言有自己的網址：/（繁中）、/en/、/ja/、/ko/、/es/。這頁是哪個語言就顯示哪個語言。
+const PAGE = document.documentElement.dataset.page || "zh";
+const ROOT = document.documentElement.dataset.root || "";
+const SITE = "https://lioujhihjie.github.io/ciaohu-on-screen/";
+const langUrl = lang => SITE + (lang === "zh" ? "" : lang + "/");
+function storedLang() { try { return localStorage.getItem("lang"); } catch { return null; } }
+function rememberLang(lang) { try { localStorage.setItem("lang", lang); } catch {} }
+function pickLang() { return PAGE; }
 
 function apply(lang) {
   const t = T[lang];
@@ -1292,24 +1309,13 @@ function apply(lang) {
   document.getElementById("fbShot").placeholder = t.fbShotPh;
   document.getElementById("fbX").setAttribute("aria-label", t.fbClose);
   document.querySelectorAll(".polaroid").forEach(li => { li.querySelector("img").alt = (lang === "zh" ? "巧虎：" : "Ciaohu: ") + li.querySelector("figcaption").textContent; });
-  // 讓搜尋引擎看到各語言版本自己的網址和說明
-  const base = "https://lioujhihjie.github.io/ciaohu-on-screen/";
-  const own = lang === "zh" ? base : base + "?lang=" + lang;
-  if (new URLSearchParams(location.search).has("lang")) document.querySelector('link[rel="canonical"]').href = own;
-  const meta = document.querySelector('meta[name="description"]');
-  meta.dataset.zh ??= meta.content;
-  meta.content = lang === "zh" ? meta.dataset.zh : t.heroLead;
 }
 
 const select = document.getElementById("lang");
 select.addEventListener("change", () => {
   const lang = select.value;
-  localStorage.setItem("lang", lang);
-  // 網址上的 ?lang= 跟著換，重新整理或分享出去都是同一個語言
-  const url = new URL(location.href);
-  if (url.searchParams.has("lang")) { url.searchParams.set("lang", lang); history.replaceState(null, "", url); }
-  apply(lang);
-  tick(); // 假桌面的時鐘也換成該語言的格式
+  rememberLang(lang);
+  if (lang !== PAGE) location.href = langUrl(lang); // 換到該語言自己的頁面
 });
 apply(pickLang());
 // 瀏覽器「上一頁」或還原表單時可能把選單改回舊值，重新對齊目前語言
@@ -1341,8 +1347,8 @@ const names = ["sitting", "sleeping", "eating"];
 const clips = names.map(name => {
   const v = document.createElement("video");
   v.muted = true; v.loop = true; v.playsInline = true; v.preload = name === "sitting" ? "auto" : "none";
-  v.poster = `site/${name}.webp`;
-  v.src = isSafari ? `site/${name}.mov` : `site/${name}.webm`;
+  v.poster = `${ROOT}site/${name}.webp`;
+  v.src = isSafari ? `${ROOT}site/${name}.mov` : `${ROOT}site/${name}.webm`;
   v.setAttribute("aria-hidden", "true");
   v.draggable = false;
   pet.appendChild(v);
@@ -1466,8 +1472,8 @@ const buddyX = document.getElementById("buddyX"), buddyBack = document.getElemen
 const buddyClips = ["sitting", "sleeping"].map((name, k) => {
   const v = document.createElement("video");
   v.muted = true; v.loop = true; v.playsInline = true; v.preload = k === 0 ? "auto" : "none";
-  v.poster = `site/${name}.webp`;
-  v.src = isSafari ? `site/${name}.mov` : `site/${name}.webm`;
+  v.poster = `${ROOT}site/${name}.webp`;
+  v.src = isSafari ? `${ROOT}site/${name}.mov` : `${ROOT}site/${name}.webm`;
   v.draggable = false;
   buddy.insertBefore(v, buddyX);
   return v;
@@ -1639,10 +1645,9 @@ if (!reduce && "IntersectionObserver" in window) {
 
 // 分享：手機用系統的分享選單（任何 app 都能分享），電腦則跳出常用平台選單
 (() => {
-  const BASE = "https://lioujhihjie.github.io/ciaohu-on-screen/";
   const cur = () => document.getElementById("lang").value;
   const tr = k => T[cur()]?.[k] ?? T.zh[k];
-  const pageUrl = () => cur() === "zh" ? BASE : BASE + "?lang=" + cur();
+  const pageUrl = () => langUrl(cur());
   const enc = encodeURIComponent;
   const targets = [
     { name: "Threads", bg: "#000", mark: "@", href: (u, t) => `https://www.threads.net/intent/post?text=${enc(t + " " + u)}` },
