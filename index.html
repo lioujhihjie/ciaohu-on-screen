@@ -368,6 +368,16 @@
   html.motion .fb-done:not([hidden]) img { animation: fbHop .9s cubic-bezier(.3,.7,.3,1.4); }
   @keyframes fbHop { 0% { transform: translateY(18px) scale(.9); opacity: 0; } 60% { transform: translateY(-8px); opacity: 1; } 100% { transform: none; } }
   .fb-done p { color: var(--ink-soft); margin: 6px 0 0; }
+  .share { position: relative; display: inline-block; }
+  .share-menu { position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 0; z-index: 20; min-width: 190px; padding: 6px; margin: 0; list-style: none; text-align: left;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px rgba(60, 30, 10, .18); }
+  .share-menu[hidden] { display: none; }
+  html.motion .share-menu:not([hidden]) { animation: shareIn .18s ease-out; }
+  @keyframes shareIn { from { opacity: 0; transform: translateY(6px); } }
+  .share-menu a, .share-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 14.5px; color: var(--ink); text-decoration: none; cursor: pointer; text-align: left; }
+  .share-menu a:hover, .share-menu button:hover, .share-menu a:focus-visible, .share-menu button:focus-visible { background: #FBEFE3; outline: none; }
+  .share-menu i { width: 22px; height: 22px; flex: none; border-radius: 6px; display: grid; place-items: center; font: 700 12px/1 system-ui, sans-serif; font-style: normal; color: #fff; }
+  .story .share-row { margin-top: 22px; }
   .story { text-align: center; }
   .story .dates { display: inline-block; margin: 0 0 6px; padding: 4px 12px; border-radius: 999px; background: #FDEBD8; color: var(--accent-dark); font-weight: 700; font-size: 14px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
   .story-text { max-width: 560px; margin: 0 auto; color: var(--ink-soft); line-height: 1.9; }
@@ -454,6 +464,7 @@
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5V9Zm12 1h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M12 3.5v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <nav>
@@ -603,6 +614,7 @@
       <p data-i18n="story1">巧虎是一隻橘色虎斑貓，陪我們走過了 13 年。2026 年 11 月 9 日的午後，牠在我們的懷裡安安靜靜地回到了喵星。</p>
       <p data-i18n="story2">我們好捨不得，所以做了這個小工具，讓牠還能每天待在桌面上，陪我們工作、陪我們發呆。如果你也有想念的毛孩，希望牠也能這樣陪著你。</p>
       <p class="sign" data-i18n="story3">謝謝你，巧虎。和你生活的這 13 年，真的好美好。</p>
+      <div class="share-row"><div class="share"><button type="button" class="btn btn-ghost share-btn" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="shareStory">分享給也在想念毛孩的朋友</span></button></div></div>
     </div>
   </section>
 </main>
@@ -616,6 +628,7 @@
       <a class="btn btn-primary download" href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg><span data-i18n="downloadFree">免費下載</span></a>
       <a class="btn btn-ghost" href="https://ko-fi.com/slimehollow" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-coffee"/></svg><span data-i18n="support">贊助我</span></a>
       <a class="btn btn-ghost" id="fbOpen" href="https://docs.google.com/forms/d/e/1FAIpQLSfJsf6RSDavvs0tBKjepxNnF31kK4PTbLbosXJEZFDxQ1hoXA/viewform" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="feedback">問題回報</span></a>
+      <div class="share"><button type="button" class="btn btn-ghost share-btn" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="share">分享</span></button></div>
     </div>
     <small data-i18n="footNote">免費使用 · 程式碼不公開</small>
     <small class="gh"><a href="https://github.com/lioujhihjie/ciaohu-on-screen/issues" target="_blank" rel="noopener" data-i18n="ghIssues">熟悉 GitHub 的話，也可以到 Issues 回報</a></small>
@@ -739,6 +752,11 @@ const T = {
     buddyInstall: "第一次記得按「強制打開」",
     buddyFaq: "有問題都在這裡",
     buddyBye: "謝謝你來看我 💛",
+    share: "分享",
+    shareStory: "分享給也在想念毛孩的朋友",
+    shareCopy: "複製連結",
+    shareCopied: "已複製 ✓",
+    shareText: "「桌面上的巧虎」：把毛孩的照片去背，讓牠待在 Mac 桌面上陪你工作。免費、全部在本機處理 🐾",
     fbTitle: "問題回報",
     fbSub: "遇到問題或有想法都可以告訴我，不用登入，1 分鐘就填完。",
     fbType: "這是…",
@@ -839,6 +857,11 @@ const T = {
     buddyInstall: "First time? Click “Open Anyway”",
     buddyFaq: "Questions? Answers are here",
     buddyBye: "Thanks for visiting me 💛",
+    share: "Share",
+    shareStory: "Share with someone who misses their pet",
+    shareCopy: "Copy link",
+    shareCopied: "Copied ✓",
+    shareText: "Ciaohu on Screen: cut out a photo of your pet and keep them on your Mac desktop. Free, and everything stays on your Mac 🐾",
     fbTitle: "Send feedback",
     fbSub: "Found a bug or have an idea? No sign-in needed — takes a minute.",
     fbType: "This is a…",
@@ -939,6 +962,11 @@ const T = {
     buddyInstall: "初回は「このまま開く」をね",
     buddyFaq: "質問はここにあるよ",
     buddyBye: "会いに来てくれてありがとう 💛",
+    share: "シェア",
+    shareStory: "ペットに会いたい友だちにシェア",
+    shareCopy: "リンクをコピー",
+    shareCopied: "コピーしました ✓",
+    shareText: "「デスクトップの巧虎」：ペットの写真を切り抜いて、Mac のデスクトップにずっといてもらえるアプリ。無料・すべて Mac の中で処理 🐾",
     fbTitle: "不具合・ご要望",
     fbSub: "不具合やアイデアがあれば気軽にどうぞ。ログイン不要、1分で送れます。",
     fbType: "内容",
@@ -1039,6 +1067,11 @@ const T = {
     buddyInstall: "처음엔 “확인 없이 열기”를 눌러요",
     buddyFaq: "궁금한 건 여기 있어요",
     buddyBye: "보러 와 줘서 고마워요 💛",
+    share: "공유",
+    shareStory: "반려동물이 그리운 친구에게 공유하기",
+    shareCopy: "링크 복사",
+    shareCopied: "복사됨 ✓",
+    shareText: "“바탕화면 위의 차오후”: 반려동물 사진의 배경을 지우고 Mac 바탕화면에 함께 있게 해 주는 앱. 무료, 모든 처리는 내 Mac에서 🐾",
     fbTitle: "문제 제보",
     fbSub: "버그나 아이디어가 있으면 알려 주세요. 로그인 없이 1분이면 끝나요.",
     fbType: "유형",
@@ -1139,6 +1172,11 @@ const T = {
     buddyInstall: "La primera vez, pulsa “Abrir igualmente”",
     buddyFaq: "Las dudas, aquí",
     buddyBye: "Gracias por venir a verme 💛",
+    share: "Compartir",
+    shareStory: "Compártelo con alguien que extraña a su mascota",
+    shareCopy: "Copiar enlace",
+    shareCopied: "Copiado ✓",
+    shareText: "Ciaohu on Screen: recorta la foto de tu mascota y tenla en el escritorio de tu Mac. Gratis y todo se procesa en tu Mac 🐾",
     fbTitle: "Enviar comentarios",
     fbSub: "¿Un error o una idea? Sin iniciar sesión, en un minuto.",
     fbType: "Es un…",
@@ -1549,6 +1587,65 @@ if (!reduce && "IntersectionObserver" in window) {
       send.disabled = false; send.textContent = tr("fbSend");
     }
   });
+})();
+
+// 分享：手機用系統的分享選單（任何 app 都能分享），電腦則跳出常用平台選單
+(() => {
+  const BASE = "https://lioujhihjie.github.io/ciaohu-on-screen/";
+  const cur = () => document.getElementById("lang").value;
+  const tr = k => T[cur()]?.[k] ?? T.zh[k];
+  const pageUrl = () => cur() === "zh" ? BASE : BASE + "?lang=" + cur();
+  const enc = encodeURIComponent;
+  const targets = [
+    { name: "Threads", bg: "#000", mark: "@", href: (u, t) => `https://www.threads.net/intent/post?text=${enc(t + " " + u)}` },
+    { name: "X", bg: "#000", mark: "X", href: (u, t) => `https://x.com/intent/post?text=${enc(t)}&url=${enc(u)}` },
+    { name: "Facebook", bg: "#1877F2", mark: "f", href: u => `https://www.facebook.com/sharer/sharer.php?u=${enc(u)}` },
+    { name: "LINE", bg: "#06C755", mark: "L", href: (u, t) => `https://social-plugins.line.me/lineit/share?url=${enc(u)}&text=${enc(t)}` },
+  ];
+  const useNative = () => typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches;
+  let open = null;
+  const closeMenu = () => { if (!open) return; open.menu.hidden = true; open.btn.setAttribute("aria-expanded", "false"); open = null; };
+  document.querySelectorAll(".share").forEach(wrap => {
+    const btn = wrap.querySelector(".share-btn");
+    const menu = document.createElement("ul");
+    menu.className = "share-menu"; menu.hidden = true;
+    wrap.appendChild(menu);
+    const build = () => {
+      const u = pageUrl(), t = tr("shareText");
+      menu.innerHTML = "";
+      targets.forEach(x => {
+        const li = document.createElement("li"), a = document.createElement("a");
+        a.href = x.href(u, t); a.target = "_blank"; a.rel = "noopener";
+        a.innerHTML = `<i style="background:${x.bg}" aria-hidden="true">${x.mark}</i>`;
+        a.append(x.name);
+        a.addEventListener("click", closeMenu);
+        li.append(a); menu.append(li);
+      });
+      const li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = `<i style="background:var(--accent)" aria-hidden="true">🔗</i>`;
+      const label = document.createElement("span"); label.textContent = tr("shareCopy"); b.append(label);
+      b.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(u); } catch { prompt(tr("shareCopy"), u); return; }
+        label.textContent = tr("shareCopied");
+        setTimeout(closeMenu, 900);
+      });
+      li.append(b); menu.append(li);
+    };
+    btn.addEventListener("click", async e => {
+      e.stopPropagation();
+      if (useNative()) {
+        try { await navigator.share({ title: document.title, text: tr("shareText"), url: pageUrl() }); } catch {}
+        return;
+      }
+      if (open && open.menu === menu) { closeMenu(); return; }
+      closeMenu(); build();
+      menu.hidden = false; btn.setAttribute("aria-expanded", "true"); open = { menu, btn };
+      menu.querySelector("a")?.focus();
+    });
+  });
+  document.addEventListener("click", e => { if (open && !open.menu.contains(e.target)) closeMenu(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && open) { const b = open.btn; closeMenu(); b.focus(); } });
 })();
 
 // 捲動時各區塊輕輕浮上來
