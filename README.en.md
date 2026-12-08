@@ -30,7 +30,7 @@ Made in memory of Ciaohu, the love of our lives 💛
 
 Requires **macOS 14 or later**, on Apple Silicon or Intel.
 
-1. Download **[`Ciaohu-on-Screen-1.0.6.zip`](https://github.com/lioujhihjie/ciaohu-on-screen/releases/download/v1.0.6/Ciaohu-on-Screen-1.0.6.zip)** from [Releases](https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest) (the "Source code" files there only contain these docs, not the app)
+1. Download **[`Ciaohu-on-Screen-1.0.7.zip`](https://github.com/lioujhihjie/ciaohu-on-screen/releases/download/v1.0.7/Ciaohu-on-Screen-1.0.7.zip)** from [Releases](https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest) (the "Source code" files there only contain these docs, not the app)
 2. Unzip it, open the folder, and drag "Ciaohu on Screen" into your Applications folder (the folder also has install guides in each language)
 3. The first time you open it, macOS blocks it because it can't verify the developer. That's because I don't have a paid Apple developer account, so the app isn't notarized by Apple — nothing is wrong with the app:
    1. Double-click it once, and click Done when the warning appears

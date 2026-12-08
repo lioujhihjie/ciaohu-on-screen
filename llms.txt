@@ -11,7 +11,7 @@
   - English: https://lioujhihjie.github.io/ciaohu-on-screen/en/ · 日本語: https://lioujhihjie.github.io/ciaohu-on-screen/ja/ · 한국어: https://lioujhihjie.github.io/ciaohu-on-screen/ko/ · Español: https://lioujhihjie.github.io/ciaohu-on-screen/es/
 - 下載 / Download: https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest
 - 說明 / Docs: https://github.com/lioujhihjie/ciaohu-on-screen
-- 最新版本 / Latest version: 1.0.6
+- 最新版本 / Latest version: 1.0.7
 - 問題回報 / Feedback: https://docs.google.com/forms/d/e/1FAIpQLSfJsf6RSDavvs0tBKjepxNnF31kK4PTbLbosXJEZFDxQ1hoXA/viewform（不用登入 / no sign-in）
 - 價格 / Price: 免費 Free
 - 系統需求 / Requirements: macOS 14 Sonoma 以上，Apple Silicon 與 Intel / macOS 14+, Apple Silicon or Intel
