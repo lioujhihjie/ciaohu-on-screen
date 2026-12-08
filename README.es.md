@@ -4,7 +4,7 @@
 
 <p align="center">
 Una pequeña app para macOS que quita el fondo de las fotos y vídeos de tu mascota (o de quien sea, o de lo que sea) y la deja en tu escritorio.<br>
-Hecha en memoria de Ciaohu, el amor de mi vida 💛
+Hecha en memoria de Ciaohu, el amor de nuestra vida 💛
 </p>
 
 <p align="center">

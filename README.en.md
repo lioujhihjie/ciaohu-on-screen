@@ -4,7 +4,7 @@
 
 <p align="center">
 A little macOS app that cuts the background out of photos and videos of your pet (or anyone, or anything) and keeps them on your desktop.<br>
-Made in memory of Ciaohu, the love of my life 💛
+Made in memory of Ciaohu, the love of our lives 💛
 </p>
 
 <p align="center">
