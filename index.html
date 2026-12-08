@@ -39,7 +39,10 @@
   nav .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; }
   .brand img { width: 32px; height: 32px; }
-  select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  select { font: inherit; font-size: 14px; line-height: 1.4; padding: 6px 34px 6px 12px; border-radius: 10px; border: 1px solid var(--line); color: var(--ink); cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+    background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236B5A4B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 10px 7px; }
+  select:hover { border-color: #E5CDB4; }
 
   /* buttons */
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .15s, background .15s; }
