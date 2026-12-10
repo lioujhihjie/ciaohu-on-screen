@@ -11,7 +11,7 @@
 
 <p align="center">
 <a href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><b>⬇︎ ダウンロード</b></a> ·
-<a href="https://lioujhihjie.github.io/ciaohu-on-screen/ja/">🌐 公式サイト</a> ·
+<a href="https://ciaohuonscreen.com/ja/">🌐 公式サイト</a> ·
 <a href="https://ko-fi.com/slimehollow">☕ 応援する</a>
 </p>
 

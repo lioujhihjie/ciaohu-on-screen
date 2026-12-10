@@ -9,7 +9,7 @@ Hecha en memoria de Ciaohu, el amor de nuestra vida 💛
 
 <p align="center">
 <a href="https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest"><b>⬇︎ Descargar</b></a> ·
-<a href="https://lioujhihjie.github.io/ciaohu-on-screen/es/">🌐 Sitio web</a> ·
+<a href="https://ciaohuonscreen.com/es/">🌐 Sitio web</a> ·
 <a href="https://ko-fi.com/slimehollow">☕ Apóyame</a>
 </p>
 

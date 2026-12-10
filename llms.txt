@@ -7,8 +7,8 @@
 > 免費的 macOS 桌面寵物 app。選一張寵物（貓、狗、兔子、人都可以）的照片或影片，app 會用 macOS 內建的 Vision 自動去背，讓牠浮在 Mac 桌面的角落陪你工作。全部在本機處理，不上傳、不收集資料。
 > A free macOS desktop-pet app. Pick a photo or video of your pet; it removes the background on-device with Apple's Vision framework and keeps your pet floating in a corner of your Mac desktop. Nothing is uploaded.
 
-- 網站 / Website: https://lioujhihjie.github.io/ciaohu-on-screen/
-  - English: https://lioujhihjie.github.io/ciaohu-on-screen/en/ · 日本語: https://lioujhihjie.github.io/ciaohu-on-screen/ja/ · 한국어: https://lioujhihjie.github.io/ciaohu-on-screen/ko/ · Español: https://lioujhihjie.github.io/ciaohu-on-screen/es/
+- 網站 / Website: https://ciaohuonscreen.com/
+  - English: https://ciaohuonscreen.com/en/ · 日本語: https://ciaohuonscreen.com/ja/ · 한국어: https://ciaohuonscreen.com/ko/ · Español: https://ciaohuonscreen.com/es/
 - 下載 / Download: https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest
 - 說明 / Docs: https://github.com/lioujhihjie/ciaohu-on-screen
 - 最新版本 / Latest version: 1.0.7
