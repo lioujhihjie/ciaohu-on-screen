@@ -1,0 +1,5 @@
+# Ciaohu on Screen — search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://ciaohuonscreen.com/sitemap.xml
