@@ -50,10 +50,10 @@ if (/iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/macintosh/i.test(
   if (!ok.includes(want)) { try { want = localStorage.getItem("lang"); } catch { want = null; } }
   if (!ok.includes(want)) {
     want = "zh";
-    if (!/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent)) {
-      for (const l of navigator.languages || [navigator.language]) {
-        const code = (l || "").toLowerCase();
-        if (code.startsWith("zh")) break;
+    // 語言清單裡只要有中文就留在中文版：台灣、香港很多人系統語言是「英文在前、中文在後」
+    const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]).map(l => (l || "").toLowerCase());
+    if (!/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent) && !langs.some(c => c.startsWith("zh"))) {
+      for (const code of langs) {
         const hit = ["ja", "ko", "es", "en"].find(k => code.startsWith(k));
         if (hit) { want = hit; break; }
       }
