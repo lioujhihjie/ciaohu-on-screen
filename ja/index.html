@@ -313,6 +313,13 @@ if (/iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/macintosh/i.test(
   .buddy-back:hover { transform: translateY(-2px); }
   .buddy-back svg { width: 16px; height: 16px; fill: var(--accent); }
   .buddy-back[hidden] { display: none; }
+
+  /* 按下載後的提示：第一次打開會被 macOS 擋 */
+  .dl-hint { position: fixed; left: 18px; bottom: 18px; z-index: 40; width: min(380px, calc(100vw - 36px)); padding: 18px 20px 20px; border-radius: var(--radius);
+    background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(60, 30, 10, .28); }
+  .dl-hint[hidden] { display: none; }
+  .dl-hint b { display: block; margin-right: 36px; font-size: 16px; line-height: 1.45; }
+  .dl-hint p { margin: 8px 0 14px; color: var(--ink-soft); font-size: 14.5px; }
   .heart { font-size: 18px; animation: heart 1.1s ease-out forwards; }
   @keyframes heart {
     0% { opacity: 0; transform: translate(0, 0) scale(.4); }
@@ -524,6 +531,7 @@ if (/iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/macintosh/i.test(
     .pose[aria-pressed="true"] { color: var(--bg); }
     .band { background: #231B16; box-shadow: 0 0 0 100vmax #231B16; }
     .note { background: #2D2219; border-color: #6A4A2C; color: #EBCFB2; }
+    .path { background: #45331F; }
     .ba { background: repeating-conic-gradient(#2E251F 0 25%, #3A2F27 0 50%) 0 0 / 22px 22px; }
     .buddy-bubble { background: var(--card); box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
     .story .dates { background: #3A2A1E; }
@@ -773,6 +781,15 @@ if (/iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/macintosh/i.test(
   </div>
 </dialog>
 
+<div role="status">
+  <div class="dl-hint" id="dlHint" hidden>
+    <button type="button" class="fb-x" id="dlHintX">×</button>
+    <b data-i18n="dlTitle">ダウンロードを開始しました。初回は macOS にブロックされます</b>
+    <p data-i18n="dlBody">アプリの問題ではありません。一度ダブルクリックして警告が出たら「完了」を押し、「システム設定 › プライバシーとセキュリティ」の一番下で「このまま開く」をクリックしてください。</p>
+    <a class="btn btn-primary btn-small" id="dlHintGo" href="#install" data-goatcounter-click="install-hint-steps" data-i18n="dlLink">インストール手順を見る</a>
+  </div>
+</div>
+
 <div class="buddy" id="buddy" aria-hidden="true">
   <div class="buddy-bubble" id="buddyBubble"></div>
   <button type="button" class="buddy-x" id="buddyX" tabindex="-1">×</button>
@@ -862,6 +879,9 @@ const T = {
     sendMacNote: "這是 Mac 專用的 App。把連結傳到電腦，在 Mac 上打開就能下載。",
     sendMacText: "在 Mac 上打開這個網址，下載「桌面上的巧虎」🐾",
     sendMacCopied: "已複製連結，貼到電腦上打開 ✓",
+    dlTitle: "開始下載了！第一次打開會被 macOS 擋一下",
+    dlBody: "這是正常的。先雙擊打開一次，看到警告按「完成」，再到「系統設定 › 隱私權與安全性」最下面按「強制打開」。",
+    dlLink: "看安裝步驟",
     kofiTitle: "謝謝你想支持 ☕",
     kofiNote: "贊助透過 Ko-fi。面板上的名稱 Slime Hollow 是我的另一個作品，贊助一樣會到我這裡。",
     kofiOpen: "面板沒出現？在 Ko-fi 開啟",
@@ -977,6 +997,9 @@ const T = {
     sendMacNote: "This app is for Mac. Send the link to your computer and open it on your Mac to download.",
     sendMacText: "Open this link on your Mac to download Ciaohu on Screen 🐾",
     sendMacCopied: "Link copied. Open it on your Mac ✓",
+    dlTitle: "Downloading! macOS will block the first launch",
+    dlBody: "That's expected. Double-click the app once and click Done on the warning, then go to System Settings › Privacy & Security and click “Open Anyway” at the bottom.",
+    dlLink: "See install steps",
     kofiTitle: "Thank you for your support ☕",
     kofiNote: "Tips go through Ko-fi. “Slime Hollow” on the panel is my other project, and your tip still comes to me.",
     kofiOpen: "Panel not showing? Open on Ko-fi",
@@ -1092,6 +1115,9 @@ const T = {
     sendMacNote: "Mac 専用のアプリです。リンクをパソコンに送って、Mac で開くとダウンロードできます。",
     sendMacText: "Mac でこのリンクを開いて「デスクトップの巧虎」をダウンロード 🐾",
     sendMacCopied: "リンクをコピーしました。Mac で開いてください ✓",
+    dlTitle: "ダウンロードを開始しました。初回は macOS にブロックされます",
+    dlBody: "アプリの問題ではありません。一度ダブルクリックして警告が出たら「完了」を押し、「システム設定 › プライバシーとセキュリティ」の一番下で「このまま開く」をクリックしてください。",
+    dlLink: "インストール手順を見る",
     kofiTitle: "応援ありがとうございます ☕",
     kofiNote: "Ko-fi を通じて送られます。パネルに表示される「Slime Hollow」は私の別の作品で、応援はちゃんと私に届きます。",
     kofiOpen: "パネルが表示されない場合は Ko-fi で開く",
@@ -1207,6 +1233,9 @@ const T = {
     sendMacNote: "Mac 전용 앱입니다. 링크를 컴퓨터로 보내 Mac에서 열면 다운로드할 수 있습니다.",
     sendMacText: "Mac에서 이 링크를 열어 “바탕화면 위의 차오후”를 다운로드하세요 🐾",
     sendMacCopied: "링크를 복사했습니다. Mac에서 열어 주세요 ✓",
+    dlTitle: "다운로드를 시작했습니다. 처음 열 때는 macOS가 막습니다",
+    dlBody: "앱 문제가 아닙니다. 한 번 더블 클릭하고 경고가 나오면 “완료”를 누른 뒤, ‘시스템 설정 › 개인정보 보호 및 보안’ 맨 아래에서 “확인 없이 열기”를 클릭하세요.",
+    dlLink: "설치 방법 보기",
     kofiTitle: "후원해 주셔서 감사합니다 ☕",
     kofiNote: "후원은 Ko-fi로 진행됩니다. 패널에 보이는 “Slime Hollow”는 제 다른 작품이며, 후원은 그대로 저에게 전달됩니다.",
     kofiOpen: "패널이 보이지 않나요? Ko-fi에서 열기",
@@ -1322,6 +1351,9 @@ const T = {
     sendMacNote: "Esta app es para Mac. Envía el enlace a tu computadora y ábrelo en tu Mac para descargarla.",
     sendMacText: "Abre este enlace en tu Mac para descargar Ciaohu on Screen 🐾",
     sendMacCopied: "Enlace copiado. Ábrelo en tu Mac ✓",
+    dlTitle: "¡Descarga iniciada! macOS bloqueará la primera apertura",
+    dlBody: "Es normal. Haz doble clic en la app una vez y cierra el aviso; luego ve a Ajustes del Sistema › Privacidad y seguridad y haz clic en “Abrir igualmente”, abajo del todo.",
+    dlLink: "Ver los pasos",
     kofiTitle: "Gracias por tu apoyo ☕",
     kofiNote: "El apoyo se hace a través de Ko-fi. “Slime Hollow” en el panel es otro proyecto mío, y tu aporte me llega igual.",
     kofiOpen: "¿No aparece el panel? Abrir en Ko-fi",
@@ -1391,6 +1423,7 @@ function apply(lang) {
   document.getElementById("fbWhat").placeholder = t.fbWhatPh;
   document.getElementById("fbShot").placeholder = t.fbShotPh;
   document.getElementById("fbX").setAttribute("aria-label", t.fbClose);
+  document.getElementById("dlHintX").setAttribute("aria-label", t.fbClose);
   document.querySelectorAll(".polaroid").forEach(li => { li.querySelector("img").alt = (lang === "zh" ? "巧虎：" : "Ciaohu: ") + li.querySelector("figcaption").textContent; });
 }
 
@@ -1738,6 +1771,15 @@ if (!reduce && "IntersectionObserver" in window) {
   const close = () => dlg.close();
   document.getElementById("kofiX").addEventListener("click", close);
   dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+})();
+
+// 按下載後留在原頁，提醒第一次打開會被 macOS 擋。連結還不是 zip 時（讀不到最新版）會直接跳去 GitHub，不用提示
+(() => {
+  const hint = document.getElementById("dlHint");
+  const close = () => { hint.hidden = true; };
+  document.querySelectorAll("a.download").forEach(a => a.addEventListener("click", () => { if (/\.zip$/.test(a.href)) hint.hidden = false; }));
+  document.getElementById("dlHintX").addEventListener("click", close);
+  document.getElementById("dlHintGo").addEventListener("click", close);
 })();
 
 // 傳到我的 Mac：手機叫出系統分享選單（AirDrop、訊息、LINE、寄給自己…），不支援就複製連結
