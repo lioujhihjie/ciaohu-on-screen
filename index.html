@@ -84,6 +84,7 @@ if (/iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/macintosh/i.test(
    "applicationSubCategory": "Desktop pet",
    "operatingSystem": "macOS 14 or later",
    "softwareVersion": "1.0.7",
+   "dateModified": "2026-12-29",
    "processorRequirements": "Apple Silicon or Intel",
    "downloadUrl": "https://github.com/lioujhihjie/ciaohu-on-screen/releases/latest",
    "image": "https://ciaohuonscreen.com/site/og.png",
@@ -660,8 +661,8 @@ if (/iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/macintosh/i.test(
         <p data-i18n="baBody">這是巧虎坐在沙發上的照片。匯入之後，app 會自動找出毛孩、把背景去掉，剩下的就是會待在你桌面上的樣子。</p>
       </div>
       <div class="ba" id="ba">
-        <img class="after" src="site/after.webp?v=2" alt="" width="600" height="866" loading="lazy" decoding="async">
-        <img class="before" src="site/before.webp?v=2" alt="" width="600" height="866" loading="lazy" decoding="async">
+        <img class="after" src="site/after.webp?v=2" data-i18n-alt="baAfterAlt" alt="去背後：同一張照片只留下巧虎，背景變成透明" width="600" height="866" loading="lazy" decoding="async">
+        <img class="before" src="site/before.webp?v=2" data-i18n-alt="baBeforeAlt" alt="去背前：橘色虎斑貓巧虎坐在灰色沙發上，旁邊有黃色抱枕" width="600" height="866" loading="lazy" decoding="async">
         <span class="ba-label l" data-i18n="baBefore">原圖</span>
         <span class="ba-label r" data-i18n="baAfter">去背後</span>
         <div class="ba-handle"><span aria-hidden="true">‹ ›</span></div>
@@ -878,6 +879,8 @@ const T = {
     baBefore: "原圖",
     baAfter: "去背後",
     baLabel: "去背前後對比",
+    baBeforeAlt: "去背前：橘色虎斑貓巧虎坐在灰色沙發上，旁邊有黃色抱枕",
+    baAfterAlt: "去背後：同一張照片只留下巧虎，背景變成透明",
     buddyClose: "請巧虎先離開",
     buddyBack: "叫巧虎回來",
     buddyHi: "我跟著你喔～",
@@ -996,6 +999,8 @@ const T = {
     baBefore: "Original",
     baAfter: "Cut out",
     baLabel: "Before and after",
+    baBeforeAlt: "Before: Ciaohu, an orange tabby cat, sitting on a gray sofa next to a yellow cushion",
+    baAfterAlt: "After: the same photo with the background removed, leaving only Ciaohu",
     buddyClose: "Send Ciaohu away",
     buddyBack: "Bring Ciaohu back",
     buddyHi: "I'll tag along!",
@@ -1114,6 +1119,8 @@ const T = {
     baBefore: "元の写真",
     baAfter: "切り抜き後",
     baLabel: "切り抜き前と後",
+    baBeforeAlt: "切り抜き前：グレーのソファに座る茶トラ猫の巧虎と黄色いクッション",
+    baAfterAlt: "切り抜き後：同じ写真から背景が消え、巧虎だけが残った状態",
     buddyClose: "巧虎をしまう",
     buddyBack: "巧虎を呼ぶ",
     buddyHi: "ついていくね〜",
@@ -1232,6 +1239,8 @@ const T = {
     baBefore: "원본",
     baAfter: "배경 제거 후",
     baLabel: "배경 제거 전후",
+    baBeforeAlt: "배경 제거 전: 회색 소파에 앉아 있는 치즈 태비 고양이 차오후와 노란 쿠션",
+    baAfterAlt: "배경 제거 후: 같은 사진에서 배경이 사라지고 차오후만 남은 모습",
     buddyClose: "차오후 잠시 보내기",
     buddyBack: "차오후 다시 부르기",
     buddyHi: "따라갈게요~",
@@ -1350,6 +1359,8 @@ const T = {
     baBefore: "Original",
     baAfter: "Recortado",
     baLabel: "Antes y después",
+    baBeforeAlt: "Antes: Ciaohu, un gato atigrado naranja, sentado en un sofá gris junto a un cojín amarillo",
+    baAfterAlt: "Después: la misma foto sin el fondo, solo queda Ciaohu",
     buddyClose: "Despedir a Ciaohu",
     buddyBack: "Traer a Ciaohu",
     buddyHi: "¡Te acompaño!",
@@ -1431,6 +1442,7 @@ function apply(lang) {
     if (v === undefined) return;
     if (HTML_KEYS.has(el.dataset.i18n)) el.innerHTML = v; else el.textContent = v;
   });
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = t[el.dataset.i18nAlt]; });
   document.querySelector(".bubble").textContent = t.bubble;
   document.getElementById("lang").value = lang;
   document.querySelector(".poses").setAttribute("aria-label", t.poses);
